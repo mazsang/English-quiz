@@ -241,7 +241,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; }
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center; gap: 10px; user-select: none;
 }
-.flashcard.flip { animation: flipin .22s ease-out; }
+.flashcard.flip { justify-content: flex-start; animation: flipin .22s ease-out; }
 @keyframes flipin { from { opacity: .3; transform: rotateY(-8deg) scale(.99); } to { opacity: 1; transform: none; } }
 .fc-front .term { font-size: 32px; font-weight: 800; letter-spacing: -.02em; word-break: break-word; }
 .fc-front .pron { font-size: 14px; color: var(--muted); }
