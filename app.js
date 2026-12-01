@@ -80,20 +80,27 @@
   function picked(a, n) { return a.slice(0, n); }
 
   /* ───────── 문제 만들기 ───────── */
+  /* 보기는 같은 카테고리에서 먼저 고르고, 모자랄 때만 다른 카테고리로 채웁니다. */
   function pickDistractors(w, field, n) {
     var used = {};
     used[w[field]] = true;
-    var values = [];
-    var pool = WORDS.filter(function (x) { return x.id !== w.id && x.cat === w.cat; })
-      .concat(WORDS.filter(function (x) { return x.id !== w.id; }));
-    pool.forEach(function (x) {
-      var v = x[field];
-      if (!v || used[v]) return;
-      used[v] = true;
-      values.push(v);
-    });
-    shuffle(values);
-    return picked(values, n);
+    var out = [];
+
+    function take(list) {
+      var vals = [];
+      list.forEach(function (x) {
+        var v = x[field];
+        if (!v || used[v]) return;
+        used[v] = true;
+        vals.push(v);
+      });
+      shuffle(vals);
+      out = out.concat(vals);
+    }
+
+    take(WORDS.filter(function (x) { return x.id !== w.id && x.cat === w.cat; }));
+    if (out.length < n) take(WORDS.filter(function (x) { return x.id !== w.id; }));
+    return out.slice(0, n);
   }
 
   function makeQuestion(w) {
@@ -554,4 +561,11 @@
   });
 
   render();
+
+  /* 콘솔에서 상태를 확인할 때 쓰는 디버그 핸들 (앱 동작에는 영향 없음) */
+  window.__engQuiz = {
+    state: state, store: function () { return store; },
+    render: render, startQuiz: startQuiz, startWrong: startWrong, startFlash: startFlash,
+    answer: answer, next: next, toggleFlip: toggleFlip, flashStep: flashStep, stats: stats
+  };
 })();
