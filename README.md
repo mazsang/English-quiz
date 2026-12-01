@@ -1,5 +1,7 @@
 # 영어수업 단어 퀴즈
 
+**바로 열기: https://mazsang.github.io/English-quiz/**
+
 1:1 영어수업 복습용 단어·표현을 출퇴근길에 한 손으로 훑는 정적 웹앱입니다.
 빌드 도구나 서버 없이 `index.html` 하나로 열리며, GitHub Pages에서 바로 동작합니다.
 
