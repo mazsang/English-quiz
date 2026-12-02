@@ -27,6 +27,54 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* ignore */ }
   }
 
+  function saveQuizProgress(paused) {
+    var s = state.session;
+    if (!s || !s.queue || !s.queue.length) return;
+    store.savedQuiz = {
+      catId: s.catId,
+      mode: s.mode,
+      idx: s.idx,
+      answered: !!s.answered,
+      chosen: s.chosen,
+      answers: s.answers.slice(),
+      paused: !!paused,
+      updatedAt: Date.now(),
+      queue: s.queue.map(function (q) {
+        return { wid: q.w.id, type: q.type, opts: q.opts.slice(), correct: q.correct, answer: q.answer };
+      })
+    };
+    persist();
+  }
+
+  function clearSavedQuiz() {
+    if (store.savedQuiz) {
+      store.savedQuiz = null;
+      persist();
+    }
+  }
+
+  function restoreSavedQuiz() {
+    var sq = store.savedQuiz;
+    if (!sq || !Array.isArray(sq.queue) || !sq.queue.length) return null;
+    if (typeof sq.idx !== 'number' || sq.idx < 0 || sq.idx >= sq.queue.length) return null;
+    var queue = [];
+    for (var i = 0; i < sq.queue.length; i++) {
+      var item = sq.queue[i];
+      var w = BY_ID.get(item.wid);
+      if (!w) return null;
+      queue.push({ w: w, type: item.type, opts: item.opts, correct: item.correct, answer: item.answer });
+    }
+    return {
+      queue: queue,
+      idx: sq.idx,
+      answered: !!sq.answered,
+      chosen: sq.chosen,
+      answers: Array.isArray(sq.answers) ? sq.answers.slice() : [],
+      catId: sq.catId || 'all',
+      mode: sq.mode || 'normal'
+    };
+  }
+
   function getRec(id, create) {
     var r = store.rec[id];
     if (!r) {
@@ -151,6 +199,7 @@
       queue: items.map(makeQuestion), idx: 0,
       answered: false, chosen: null, answers: [], catId: catId, mode: mode
     };
+    saveQuizProgress(false);
     state.screen = 'quiz';
     render();
     window.scrollTo(0, 0);
@@ -160,6 +209,23 @@
   function homeHTML() {
     var s = stats();
     var wrongN = wrongIds().length;
+    var restored = restoreSavedQuiz();
+    var resumeCard = '';
+    if (restored && state.mode === 'quiz') {
+      var rCatName = restored.mode === 'wrong'
+        ? '오답 다시 풀기'
+        : (restored.catId === 'all' ? '누적 전체 표현' : (CAT_BY_ID.get(restored.catId) ? CAT_BY_ID.get(restored.catId).name : '퀴즈'));
+      resumeCard = '<div class="resume-wrap">' +
+        '<button class="cat resume" data-act="resume-quiz">' +
+          '<div class="cat-body">' +
+            '<div class="cat-tag">⏯️ 풀던 퀴즈 이어 풀기</div>' +
+            '<div class="cat-name">' + esc(rCatName) + '</div>' +
+            '<div class="cat-desc">' + (restored.idx + 1) + ' / ' + restored.queue.length + '문제 진행 중 · 탭하면 바로 이어서 풀어요</div>' +
+          '</div>' +
+          '<div class="cat-right"><span class="cat-n">' + (restored.idx + 1) + '/' + restored.queue.length + '</span><span class="chev">›</span></div>' +
+        '</button>' +
+      '</div>';
+    }
 
     var weekCard = '';
     if (typeof CURRENT_WEEK !== 'undefined' && CURRENT_WEEK) {
@@ -236,6 +302,7 @@
         '<button role="tab" class="' + (state.mode === 'flash' ? 'on' : '') + '" data-act="mode" data-mode="flash">플래시카드</button>' +
       '</div>' +
       limitRow +
+      resumeCard +
       '<div class="cats">' + weekCard + cards + '</div>' +
       wrongCard +
       '<p class="footnote">' + esc(startHint) + '</p>' +
@@ -418,7 +485,7 @@
     if (ok) { r.c = (r.c || 0) + 1; r.last = 'c'; }
     else { r.w = (r.w || 0) + 1; r.last = 'w'; }
     r.t = Date.now();
-    persist();
+    saveQuizProgress(false);
 
     render();
     requestAnimationFrame(function () {
@@ -436,6 +503,7 @@
     var s = state.session;
     if (!s || !s.answered) return;
     if (s.idx + 1 >= s.queue.length) {
+      clearSavedQuiz();
       state.screen = 'result';
       render();
       window.scrollTo(0, 0);
@@ -444,6 +512,7 @@
     s.idx += 1;
     s.answered = false;
     s.chosen = null;
+    saveQuizProgress(false);
     render();
     window.scrollTo(0, 0);
   }
@@ -514,6 +583,19 @@
       case 'start-wrong':
         startWrong();
         break;
+      case 'resume-quiz':
+        var rq = restoreSavedQuiz();
+        if (rq) {
+          state.session = rq;
+          saveQuizProgress(false);
+          state.screen = 'quiz';
+          render();
+          window.scrollTo(0, 0);
+        } else {
+          clearSavedQuiz();
+          render();
+        }
+        break;
       case 'answer':
         answer(Number(el.getAttribute('data-i')));
         break;
@@ -521,6 +603,7 @@
         next();
         break;
       case 'quit':
+        if (state.session) saveQuizProgress(true);
         state.session = null;
         state.screen = 'home';
         render();
@@ -551,7 +634,7 @@
         break;
       case 'reset':
         if (window.confirm('학습 기록과 오답을 모두 지울까요?')) {
-          store = { rec: {} };
+          store = { rec: {}, savedQuiz: null };
           persist();
           render();
         }
@@ -584,6 +667,11 @@
     }
   });
 
+  var initialResume = restoreSavedQuiz();
+  if (initialResume && store.savedQuiz && !store.savedQuiz.paused) {
+    state.session = initialResume;
+    state.screen = 'quiz';
+  }
   render();
 
   /* 콘솔에서 상태를 확인할 때 쓰는 디버그 핸들 (앱 동작에는 영향 없음) */

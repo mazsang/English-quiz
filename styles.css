@@ -133,6 +133,15 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; }
   font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .02em;
 }
 
+.resume-wrap { margin-bottom: 12px; }
+.cat.resume {
+  border: 1.5px solid #059669;
+  background: color-mix(in srgb, #10b981 12%, var(--surface));
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14);
+}
+.cat.resume .cat-tag { color: #059669; font-weight: 800; font-size: 12px; }
+.cat.resume .cat-name { color: var(--text); font-size: 17.5px; }
+
 .cat.wrong { border-color: color-mix(in srgb, var(--bad) 32%, var(--line)); }
 .cat.wrong .cat-tag { color: var(--bad); }
 .cat.empty { opacity: .5; }
