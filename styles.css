@@ -112,6 +112,27 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; }
 }
 .chev { color: var(--muted); font-size: 20px; line-height: 1; opacity: .6; }
 
+.cat.week-featured {
+  border: 1.5px solid var(--brand);
+  background: color-mix(in srgb, var(--brand-soft) 40%, var(--surface));
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.12);
+}
+.cat.week-featured .cat-tag { color: var(--brand); font-weight: 800; font-size: 12px; }
+.cat.week-featured .cat-name { color: var(--text); font-size: 17.5px; }
+.cat-n.highlight {
+  background: var(--brand); color: #fff;
+}
+
+.section-divider {
+  display: flex; align-items: center; gap: 12px; margin: 12px 4px 4px;
+}
+.section-divider::before, .section-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+.section-divider span {
+  font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .02em;
+}
+
 .cat.wrong { border-color: color-mix(in srgb, var(--bad) 32%, var(--line)); }
 .cat.wrong .cat-tag { color: var(--bad); }
 .cat.empty { opacity: .5; }

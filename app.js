@@ -8,6 +8,9 @@
 
   var BY_ID = new Map(WORDS.map(function (w) { return [w.id, w]; }));
   var CAT_BY_ID = new Map(CATEGORIES.map(function (c) { return [c.id, c]; }));
+  if (typeof CURRENT_WEEK !== 'undefined' && CURRENT_WEEK) {
+    CAT_BY_ID.set(CURRENT_WEEK.id, CURRENT_WEEK);
+  }
 
   /* ───────── 저장소 ───────── */
   var store = { rec: {} };
@@ -119,7 +122,14 @@
 
   /* ───────── 세션 ───────── */
   function poolFor(catId) {
-    return catId === 'all' ? WORDS.slice() : WORDS.filter(function (w) { return w.cat === catId; });
+    if (catId === 'all') return WORDS.slice();
+    if (typeof CURRENT_WEEK !== 'undefined' && CURRENT_WEEK && catId === CURRENT_WEEK.id) {
+      if (CURRENT_WEEK.cats && CURRENT_WEEK.cats.length) {
+        return WORDS.filter(function (w) { return CURRENT_WEEK.cats.indexOf(w.cat) !== -1; });
+      }
+      return WORDS.filter(function (w) { return w.week === CURRENT_WEEK.id || CURRENT_WEEK.cats ? CURRENT_WEEK.cats.indexOf(w.cat) !== -1 : true; });
+    }
+    return WORDS.filter(function (w) { return w.cat === catId; });
   }
 
   function startQuiz(catId) {
@@ -151,7 +161,21 @@
     var s = stats();
     var wrongN = wrongIds().length;
 
-    var cards = [{ id: 'all', tag: '전체', name: '전체 표현', desc: '세 카테고리를 섞어서', n: WORDS.length }]
+    var weekCard = '';
+    if (typeof CURRENT_WEEK !== 'undefined' && CURRENT_WEEK) {
+      var weekItems = poolFor(CURRENT_WEEK.id);
+      weekCard = '<button class="cat week-featured" data-act="start" data-cat="' + CURRENT_WEEK.id + '">' +
+        '<div class="cat-body">' +
+          '<div class="cat-tag">⭐ ' + esc(CURRENT_WEEK.tag || '이번 주 테스트') + '</div>' +
+          '<div class="cat-name">' + esc(CURRENT_WEEK.name) + '</div>' +
+          '<div class="cat-desc">' + esc(CURRENT_WEEK.desc) + '</div>' +
+        '</div>' +
+        '<div class="cat-right"><span class="cat-n highlight">' + weekItems.length + '</span><span class="chev">›</span></div>' +
+      '</button>' +
+      '<div class="section-divider"><span>누적 단어장 및 주제별 복습</span></div>';
+    }
+
+    var cards = [{ id: 'all', tag: '누적 전체', name: '누적 전체 표현', desc: '모든 수업 단어를 한곳에 모아 복습', n: WORDS.length }]
       .concat(CATEGORIES.map(function (c) {
         return { id: c.id, tag: c.tag, name: c.name, desc: c.desc, n: poolFor(c.id).length };
       }))
@@ -212,7 +236,7 @@
         '<button role="tab" class="' + (state.mode === 'flash' ? 'on' : '') + '" data-act="mode" data-mode="flash">플래시카드</button>' +
       '</div>' +
       limitRow +
-      '<div class="cats">' + cards + '</div>' +
+      '<div class="cats">' + weekCard + cards + '</div>' +
       wrongCard +
       '<p class="footnote">' + esc(startHint) + '</p>' +
       '<div class="statsline">' +
