@@ -778,9 +778,9 @@ const WORDS = [
     ex: 'We are hoping to {break even} by the end of the year.'
   },
   {
-    id: 'scenario', cat: 'w2-trend', t: 'best-case / worst-case scenario',
-    ko: '최선 / 최악 시나리오',
-    en: 'the most or the least favourable situation you can imagine',
+    id: 'scenario', cat: 'w2-trend', t: 'worst-case scenario',
+    ko: '최악 시나리오 (반대는 best-case scenario)',
+    en: 'the least favourable situation you can imagine; the opposite is the best-case scenario',
     ex: 'In the {worst-case scenario}, sales fall by 2% next year.'
   },
   {
@@ -795,7 +795,7 @@ const WORDS = [
     id: 'projection', cat: 'w2-biz', t: 'projection',
     ko: '미래 실적 추정치',
     en: 'an estimate of future performance, usually revenue and profit',
-    ex: 'My coworker makes {projections} for next year’s business plan.'
+    ex: 'My coworker makes a {projection} for next year’s business plan.'
   },
   {
     id: 'forecast', cat: 'w2-biz', t: 'forecast',
@@ -912,7 +912,7 @@ const WORDS = [
     ex: 'That’s much better. {Keep up the good work}.'
   },
   {
-    id: 'coin', cat: 'w2-biz', t: 'coin (a term)',
+    id: 'coin', cat: 'w2-biz', t: 'coin',
     ko: '새 말을 만들어 내다',
     en: 'to create or invent a new word or expression',
     ex: 'The term was {coined} from a very European view of the world.'
@@ -963,7 +963,7 @@ const WORDS = [
     id: 'prospect', cat: 'w2-biz', t: 'prospect',
     ko: '잠재 고객',
     en: 'a possible future customer',
-    ex: 'If one or two of our {prospects} come through, we’re likely to hit 6%.'
+    ex: 'If our best {prospect} comes through, we’re likely to hit 6%.'
   },
   {
     id: 'come-through', cat: 'w2-biz', t: 'come through',
@@ -987,7 +987,7 @@ const WORDS = [
     id: 'natural-disaster', cat: 'w2-biz', t: 'natural disaster',
     ko: '자연재해',
     en: 'a disaster caused by nature, such as a flood or a hurricane',
-    ex: '{Natural disasters} can make our forecasts go crazy.'
+    ex: 'A {natural disaster} can make our forecasts go crazy.'
   },
   {
     id: 'labor-union', cat: 'w2-biz', t: 'labor union',
@@ -1213,13 +1213,13 @@ const WORDS = [
     id: 'floppy-disk', cat: 'w2-world', t: 'floppy disk',
     ko: '플로피디스크',
     en: 'an old magnetic disk used to store computer data',
-    ex: 'My first computer used {floppy disks}.'
+    ex: 'My first computer used a {floppy disk}.'
   },
   {
     id: 'vhs-tape', cat: 'w2-world', t: 'VHS tape',
     ko: '비디오테이프',
     en: 'an old videotape format',
-    ex: 'Maybe some people still keep a few {VHS tapes}.'
+    ex: 'Some people still keep a {VHS tape} in a drawer.'
   },
   {
     id: 'dial-up-modem', cat: 'w2-world', t: 'dial-up modem',
@@ -1228,16 +1228,16 @@ const WORDS = [
     ex: 'The {dial-up modem} made that beeping sound when it connected.'
   },
   {
-    id: 'pager', cat: 'w2-world', t: 'pager / beeper',
-    ko: '삐삐, 호출기',
+    id: 'pager', cat: 'w2-world', t: 'pager',
+    ko: '삐삐, 호출기 (beeper)',
     en: 'a small device that beeps when someone sends you a message',
-    ex: 'I had a little blue {beeper} and I was very proud of it.'
+    ex: 'I had a little blue {pager} and I was very proud of it.'
   },
   {
     id: 'crt', cat: 'w2-world', t: 'CRT',
     ko: '브라운관 (두꺼운 TV·모니터)',
     en: 'cathode-ray tube; the old thick TV or monitor',
-    ex: '{CRTs} are completely gone now.'
+    ex: 'No one uses a {CRT} monitor anymore.'
   },
   {
     id: 'payphone', cat: 'w2-world', t: 'payphone',
@@ -1306,8 +1306,8 @@ const WORDS = [
     ex: 'Gun laws cause a lot of {contention} in the U.S.'
   },
   {
-    id: 'go-blue', cat: 'w2-world', t: 'go blue / go red',
-    ko: '(주가) 민주당 / 공화당을 뽑다',
+    id: 'go-blue', cat: 'w2-world', t: 'go blue',
+    ko: '(주가) 민주당을 뽑다 (반대는 go red)',
     en: 'of a state, to vote for the Democratic or the Republican Party',
     ex: 'Texas {went blue} for the first time in 36 years.'
   },
