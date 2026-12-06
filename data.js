@@ -920,7 +920,7 @@ const WORDS = [
   {
     id: 'centric', cat: 'w2-biz', t: '-centric / Eurocentric',
     ko: '~중심의 / 유럽 중심의',
-    en: 'centered on; Eurocentric means centered on a European point of view',
+    en: 'a word ending meaning “centered on”; a view of the world that puts Europe at the center',
     ex: 'The word was made from a {Eurocentric} view of the world.'
   },
   {
@@ -1018,7 +1018,7 @@ const WORDS = [
   {
     id: 'sector', cat: 'w2-market', t: 'sector',
     ko: '부문, 산업 분야 (가장 큰 단위)',
-    en: 'a large part of an economy or industry; the biggest of sector, segment and niche',
+    en: 'a large part of an economy or industry — the biggest of the three ways of dividing a market',
     ex: 'He works in the insurance {sector}.'
   },
   {
@@ -1030,7 +1030,7 @@ const WORDS = [
   {
     id: 'niche', cat: 'w2-market', t: 'niche',
     ko: '틈새시장',
-    en: 'a small, specific part of a market; the smallest of sector, segment and niche',
+    en: 'a small, specific part of a market — the smallest of the three ways of dividing a market',
     ex: 'Vegetarian food targets a {niche} market.'
   },
   {
@@ -1327,7 +1327,7 @@ const WORDS = [
     id: 'driverless-vehicle', cat: 'w2-world', t: 'driverless vehicle',
     ko: '자율주행차',
     en: 'a car that drives itself without a person',
-    ex: '{Driverless vehicles} are not suitable for our roads yet.'
+    ex: 'A {driverless vehicle} is not suitable for our roads yet.'
   },
   {
     id: 'infrastructure', cat: 'w2-world', t: 'infrastructure',
