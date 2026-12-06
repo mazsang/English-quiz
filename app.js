@@ -295,7 +295,7 @@
       '<header class="hero">' +
         '<div class="eyebrow">1:1 영어수업 복습</div>' +
         '<h1>단어 퀴즈</h1>' +
-        '<p>11/26 커뮤니케이션 · 이디엄 &nbsp;|&nbsp; 11/28 비교·비즈니스</p>' +
+        '<p>' + ((typeof CURRENT_WEEK !== 'undefined' && CURRENT_WEEK && CURRENT_WEEK.sub) ? CURRENT_WEEK.sub : '1:1 영어수업 복습 단어') + '</p>' +
       '</header>' +
       '<div class="seg" role="tablist">' +
         '<button role="tab" class="' + (state.mode === 'quiz' ? 'on' : '') + '" data-act="mode" data-mode="quiz">4지선다 퀴즈</button>' +
