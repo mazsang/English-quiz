@@ -4,12 +4,12 @@
    - 영영 뜻(en)은 수업 자료의 정의를 바탕으로 정리했습니다. */
 
 const CURRENT_WEEK = {
-  id: 'w2',
-  name: '이번 주 단어 (12월 1주차)',
+  id: 'w3',
+  name: '이번 주 단어 (12월 2주차)',
   tag: '이번 주 집중 테스트',
-  desc: '12/3(목) · 12/5(토) 변화·추세·예측·국제시장·미래 기술 핵심 138개',
-  sub: '12/3 변화·추세·국제시장 &nbsp;|&nbsp; 12/5 예측·가능성·사라진 기술',
-  cats: ['w2-trend', 'w2-biz', 'w2-market', 'w2-world']
+  desc: '12/10(목) · 12/12(토) 이디엄·마케팅·시장조사·표현 90개',
+  sub: '12/10 이디엄·마케팅 &nbsp;|&nbsp; 12/12 시장조사·설문·표현',
+  cats: ['w3-idiom', 'w3-mkt', 'w3-research', 'w3-expr']
 };
 
 const CATEGORIES = [
@@ -54,6 +54,30 @@ const CATEGORIES = [
     name: '12-05 2교시 사라진 기술·미래',
     tag: '12/5 사라진 기술·미래',
     desc: 'obsolete 기술 · 큰 수 · 정치·법 · 학습법 38개'
+  },
+  {
+    id: 'w3-idiom',
+    name: '12-10 비즈니스 이디엄 10선',
+    tag: '12/10 비즈니스 이디엄',
+    desc: 'a foot in the door · ballpark figure · by the book 등 10개'
+  },
+  {
+    id: 'w3-mkt',
+    name: '12-10 마케팅·비즈니스 어휘',
+    tag: '12/10 마케팅·어휘',
+    desc: 'downturn · offset · brand loyalty 등 17개'
+  },
+  {
+    id: 'w3-research',
+    name: '12-12 시장조사·설문 어휘',
+    tag: '12/12 시장조사·설문',
+    desc: 'quantitative·qualitative · 조사 방법 7 · 설문 보기 9 — 29개'
+  },
+  {
+    id: 'w3-expr',
+    name: '12-12 어휘·표현 확장',
+    tag: '12/12 어휘·표현',
+    desc: 'bracket · spectrum · 공손한 질문·의견 표현 — 34개'
   }
 ];
 
@@ -271,8 +295,8 @@ const WORDS = [
   },
   {
     id: 'wrong-end', cat: 'idiom', t: 'get the wrong end of the stick',
-    ko: '오해하다 / 운 나쁘게 일을 겪다',
-    en: 'to understand a situation in the wrong way; also, to be unlucky in a situation you cannot control',
+    ko: '완전히 잘못 이해하다',
+    en: 'to completely misunderstand a situation or what someone is saying',
     ex: 'Sorry, I {got the wrong end of the stick} — I thought you were moving abroad.'
   },
   {
@@ -1418,5 +1442,553 @@ const WORDS = [
     ko: '인맥 쌓기',
     en: 'building work relationships with other people',
     ex: 'The CEO and the CFO do their {networking} on the golf course.'
+  },
+
+  /* ─────────── 12/10 비즈니스 이디엄 10선 ─────────── */
+  {
+    id: 'wires-crossed', cat: 'w3-idiom', t: 'get one’s wires crossed',
+    ko: '연락이 엇갈려 서로 오해하다',
+    en: 'to misunderstand each other because messages or information did not reach the right person',
+    ex: 'We {got our wires crossed} — I thought the room was booked, and you thought I had booked it.'
+  },
+  {
+    id: 'foot-in-the-door', cat: 'w3-idiom', t: 'a foot in the door',
+    ko: '발판을 얻다, 시장·조직에 첫 진입하다',
+    en: 'a first small step that gives you the chance to get more later, such as a first contract or entry into a market',
+    ex: 'The small pilot order gave us {a foot in the door} with the retailer.'
+  },
+  {
+    id: 'ahead-of-the-curve', cat: 'w3-idiom', t: 'ahead of the curve',
+    ko: '경쟁자보다 앞서 있다',
+    en: 'more advanced or quicker to act than other people or companies',
+    ex: 'We were {ahead of the curve} on digital claims, so we won the account.'
+  },
+  {
+    id: 'bring-to-the-table', cat: 'w3-idiom', t: 'bring (something) to the table',
+    ko: '(능력·경험을) 내놓다, 기여하다',
+    en: 'to offer abilities, skills, knowledge or experience that are useful to a group or a deal',
+    ex: 'What do you {bring to the table} that the other candidates do not?'
+  },
+  {
+    id: 'all-hands-on-deck', cat: 'w3-idiom', t: 'all hands on deck',
+    ko: '전원 총동원',
+    en: 'used when everyone must help because there is a lot of work or an urgent situation',
+    ex: 'It is {all hands on deck} until the audit is filed.'
+  },
+  {
+    id: 'midnight-oil', cat: 'w3-idiom', t: 'burn the midnight oil',
+    ko: '밤늦게까지 일하다',
+    en: 'to work late into the night, especially before a deadline',
+    ex: 'We {burned the midnight oil} to finish the year-end report.'
+  },
+  {
+    id: 'drawing-board', cat: 'w3-idiom', t: 'back to the drawing board',
+    ko: '처음부터 다시 시작하다',
+    en: 'to start again from the beginning because a plan or idea has failed',
+    ex: 'The regulator rejected the wording, so it is {back to the drawing board}.'
+  },
+  {
+    id: 'ballpark', cat: 'w3-idiom', t: 'ballpark figure',
+    ko: '대략의 수치, 어림값',
+    en: 'an approximate number based on memory or estimation rather than exact data',
+    ex: 'We do not have the final number yet, but the loss is around two million dollars, {ballpark}.'
+  },
+  {
+    id: 'by-the-book', cat: 'w3-idiom', t: 'by the book',
+    ko: '규정대로, 원칙대로',
+    en: 'strictly according to the rules and regulations',
+    ex: 'Every claim is handled {by the book}, so we have no compliance exposure.'
+  },
+  {
+    id: 'cut-corners', cat: 'w3-idiom', t: 'cut corners',
+    ko: '절차를 건너뛰다, 요령을 부리다',
+    en: 'to do something in the cheapest or quickest way by skipping normal steps, usually with a bad result',
+    ex: 'If we {cut corners} on the checks, the audit will find it.'
+  },
+
+  /* ─────────── 12/10 마케팅·비즈니스 어휘 17 ─────────── */
+  {
+    id: 'downturn', cat: 'w3-mkt', t: 'downturn',
+    ko: '경기 하강, 실적 악화',
+    en: 'a period when business activity or the economy falls',
+    ex: 'The industry is facing a {downturn} this year.'
+  },
+  {
+    id: 'upturn', cat: 'w3-mkt', t: 'upturn',
+    ko: '호전, 상승 전환',
+    en: 'an improvement in the economy or in a business situation',
+    ex: 'Analysts expect an {upturn} in the second half of the year.'
+  },
+  {
+    id: 'exploit', cat: 'w3-mkt', t: 'exploit',
+    ko: '활용하다, 공략하다',
+    en: 'to use something, especially a weakness or an opportunity, to gain an advantage',
+    ex: 'We {exploited} the competitor’s weakness in service speed.'
+  },
+  {
+    id: 'offset', cat: 'w3-mkt', t: 'offset',
+    ko: '상쇄하다 (과거·과거분사도 offset)',
+    en: 'to balance or reduce the effect of something negative with something positive; the past form is also offset',
+    ex: 'Higher investment income {offset} the rise in claims.'
+  },
+  {
+    id: 'volatility', cat: 'w3-mkt', t: 'volatility',
+    ko: '변동성',
+    en: 'the tendency to change suddenly and unpredictably',
+    ex: 'High {volatility} makes long-term planning difficult.'
+  },
+  {
+    id: 'sleek', cat: 'w3-mkt', t: 'sleek',
+    ko: '세련되고 공간 효율적인',
+    en: 'modern, elegant and efficient in design, often taking little space (positive)',
+    ex: 'They launched a {sleek}, space-saving device.'
+  },
+  {
+    id: 'slick', cat: 'w3-mkt', t: 'slick',
+    ko: '미끄러운 / 겉만 번지르르한',
+    en: 'smooth and slippery; of a person or style, too smooth to be sincere (usually negative)',
+    ex: 'His {slick} presentation had no substance behind it.'
+  },
+  {
+    id: 'simultaneously', cat: 'w3-mkt', t: 'simultaneously',
+    ko: '동시에',
+    en: 'at the same time',
+    ex: 'The two systems were launched {simultaneously}.'
+  },
+  {
+    id: 'segmentation', cat: 'w3-mkt', t: 'segmentation',
+    ko: '시장 세분화',
+    en: 'dividing a market into smaller groups of customers with similar needs, such as by age, income or region',
+    ex: '{Segmentation} by population density changed our channel strategy.'
+  },
+  {
+    id: 'marketing-campaign', cat: 'w3-mkt', t: 'marketing campaign',
+    ko: '마케팅(판촉) 캠페인',
+    en: 'a planned set of marketing activities with a single goal',
+    ex: 'The winter {marketing campaign} runs from November to January.'
+  },
+  {
+    id: 'market-leader', cat: 'w3-mkt', t: 'market leader',
+    ko: '시장 선도 기업',
+    en: 'the company with the largest share of a market',
+    ex: 'We are the {market leader} in long-term savings products.'
+  },
+  {
+    id: 'brand-image', cat: 'w3-mkt', t: 'brand image',
+    ko: '브랜드 이미지 (인식)',
+    en: 'the way people perceive a brand',
+    ex: 'The safety award improved the {brand image} among families.'
+  },
+  {
+    id: 'brand-awareness', cat: 'w3-mkt', t: 'brand awareness',
+    ko: '브랜드 인지도',
+    en: 'how well known a brand is among its target customers',
+    ex: 'The marathon sponsorship raised {brand awareness} among runners.'
+  },
+  {
+    id: 'brand-loyalty', cat: 'w3-mkt', t: 'brand loyalty',
+    ko: '브랜드 충성도 (재구매)',
+    en: 'how consistently customers return to the same brand',
+    ex: 'Strong {brand loyalty} shows up as a higher renewal rate.'
+  },
+  {
+    id: 'company-sponsored', cat: 'w3-mkt', t: 'company-sponsored',
+    ko: '회사가 지원하는',
+    en: 'paid for by the employer',
+    ex: 'More than half of the students take {company-sponsored} lessons.'
+  },
+  {
+    id: 'thin-margin', cat: 'w3-mkt', t: 'thin margin',
+    ko: '박한 마진',
+    en: 'a small difference between what something costs and what it sells for',
+    ex: 'Auto insurance runs on {thin margins}, so a small rise in claims hurts.'
+  },
+  {
+    id: 'rate-reduction', cat: 'w3-mkt', t: 'rate reduction',
+    ko: '요율 인하',
+    en: 'a cut in the price charged, especially when ordered by a regulator',
+    ex: 'After a profitable year, the regulator pushed for a {rate reduction}.'
+  },
+
+  /* ─────────── 12/12 시장조사·설문 어휘 29 ─────────── */
+  {
+    id: 'market-research', cat: 'w3-research', t: 'market research',
+    ko: '시장 조사',
+    en: 'the activity of collecting and studying information about customers, competitors and a market',
+    ex: 'We hired an outside firm to do the {market research} for the new product.'
+  },
+  {
+    id: 'conduct-a-survey', cat: 'w3-research', t: 'conduct a survey / research',
+    ko: '조사·설문을 실시하다',
+    en: 'to carry out research or a survey, especially in a formal or organized way',
+    ex: 'We {conducted a survey} of 1,200 customers before the launch.'
+  },
+  {
+    id: 'quantitative-data', cat: 'w3-research', t: 'quantitative data',
+    ko: '양적 데이터',
+    en: 'information that can be measured and expressed in numbers',
+    ex: '{Quantitative data} showed that 62% of drivers worry about premiums.'
+  },
+  {
+    id: 'qualitative-data', cat: 'w3-research', t: 'qualitative data',
+    ko: '질적 데이터',
+    en: 'information about opinions, feelings and reasons rather than numbers',
+    ex: '{Qualitative data} explained why they worry about premiums.'
+  },
+  {
+    id: 'closed-ended', cat: 'w3-research', t: 'closed-ended question',
+    ko: '선택지형 질문',
+    en: 'a question that offers a fixed set of answers to choose from',
+    ex: '{Closed-ended questions} are quick to answer and easy to count.'
+  },
+  {
+    id: 'open-ended', cat: 'w3-research', t: 'open-ended question',
+    ko: '열린 질문',
+    en: 'a question that invites the respondent to answer freely in their own words',
+    ex: 'Start with an {open-ended question}, then narrow down.'
+  },
+  {
+    id: 'respondent', cat: 'w3-research', t: 'respondent',
+    ko: '응답자',
+    en: 'a person who answers the questions in a survey or a research study',
+    ex: 'Half of the {respondents} were under forty.'
+  },
+  {
+    id: 'sample', cat: 'w3-research', t: 'sample',
+    ko: '표본',
+    en: 'the group of people chosen from a larger group to take part in a study',
+    ex: 'Our {sample} was too small to be reliable.'
+  },
+  {
+    id: 'questionnaire', cat: 'w3-research', t: 'questionnaire',
+    ko: '설문지',
+    en: 'a written set of questions used to collect information from people',
+    ex: 'The {questionnaire} has twelve items and takes five minutes.'
+  },
+  {
+    id: 'focus-group', cat: 'w3-research', t: 'focus group',
+    ko: '표적집단면접 (포커스 그룹)',
+    en: 'a small group of people brought together to discuss a product, service or idea',
+    ex: 'We ran two {focus groups} before the launch.'
+  },
+  {
+    id: 'in-depth-interview', cat: 'w3-research', t: 'in-depth interview',
+    ko: '심층 인터뷰',
+    en: 'a long, detailed conversation with one person to understand their views deeply',
+    ex: '{In-depth interviews} revealed what the survey had missed.'
+  },
+  {
+    id: 'mystery-shopper', cat: 'w3-research', t: 'mystery shopper',
+    ko: '미스터리 쇼퍼 (암행 점검)',
+    en: 'someone who poses as a customer in order to check the quality of a service',
+    ex: 'A {mystery shopper} tested how the call center handled complaints.'
+  },
+  {
+    id: 'consumer-insight', cat: 'w3-research', t: 'consumer insight',
+    ko: '소비자 인사이트',
+    en: 'a deep and useful understanding of why customers think and behave as they do',
+    ex: 'The {consumer insight} was that people buy certainty, not a product.'
+  },
+  {
+    id: 'pilot-study', cat: 'w3-research', t: 'pilot study',
+    ko: '예비 조사',
+    en: 'a small first test of a survey, product or plan before the full version',
+    ex: 'We ran a {pilot study} with fifty customers.'
+  },
+  {
+    id: 'benchmark', cat: 'w3-research', t: 'benchmark',
+    ko: '벤치마크, 비교 기준',
+    en: 'a standard or point of reference used to compare performance',
+    ex: 'We {benchmark} our results against the market average.'
+  },
+  {
+    id: 'attitude', cat: 'w3-research', t: 'attitude',
+    ko: '태도',
+    en: 'a settled way of thinking or feeling about something',
+    ex: '{Attitudes} toward natural remedies vary widely by age.'
+  },
+  {
+    id: 'preferred-method', cat: 'w3-research', t: 'preferred method',
+    ko: '선호하는 방식',
+    en: 'the way of doing something that someone likes best',
+    ex: 'What is your {preferred method} of making coffee at home?'
+  },
+  {
+    id: 'primary-use-case', cat: 'w3-research', t: 'primary use case',
+    ko: '주 용도',
+    en: 'the main situation in which a product is used',
+    ex: 'The first question asks about the {primary use case}.'
+  },
+  {
+    id: 'use-case', cat: 'w3-research', t: 'use case',
+    ko: '활용 사례',
+    en: 'a particular situation in which a product or service is used',
+    ex: 'Gaming and streaming are two very different {use cases}.'
+  },
+  {
+    id: 'price-sensitivity', cat: 'w3-research', t: 'price sensitivity',
+    ko: '가격 민감도',
+    en: 'how strongly a buyer’s decision depends on price',
+    ex: 'Business buyers show higher {price sensitivity} than casual readers.'
+  },
+  {
+    id: 'capsule-machine', cat: 'w3-research', t: 'capsule machine',
+    ko: '캡슐 커피 머신',
+    en: 'a coffee machine that makes coffee from small sealed containers of ground coffee',
+    ex: 'A {capsule machine} costs more up front than a drip machine.'
+  },
+  {
+    id: 'pod-capsule', cat: 'w3-research', t: 'pod / capsule',
+    ko: '캡슐',
+    en: 'a small sealed container of coffee used in a capsule machine',
+    ex: 'Each {pod} works out cheaper than a coffee shop espresso.'
+  },
+  {
+    id: 'drip-coffee', cat: 'w3-research', t: 'drip coffee / filter coffee',
+    ko: '드립 커피',
+    en: 'coffee made by pouring hot water through ground coffee in a filter',
+    ex: '{Drip coffee} is the default in most American homes.'
+  },
+  {
+    id: 'instant-coffee', cat: 'w3-research', t: 'instant coffee',
+    ko: '인스턴트 커피',
+    en: 'coffee made from powder that dissolves in hot water',
+    ex: 'She keeps {instant coffee} for when she wants just one cup.'
+  },
+  {
+    id: 'espresso', cat: 'w3-research', t: 'espresso',
+    ko: '에스프레소',
+    en: 'strong coffee made by forcing hot water through finely ground coffee',
+    ex: 'He orders an {espresso} after lunch.'
+  },
+  {
+    id: 'ram', cat: 'w3-research', t: 'RAM',
+    ko: '램, 주기억장치',
+    en: 'the memory a device uses to run programs',
+    ex: 'Games need plenty of {RAM} to run smoothly.'
+  },
+  {
+    id: 'processor', cat: 'w3-research', t: 'processor',
+    ko: '프로세서',
+    en: 'the part of a device that performs calculations and runs programs',
+    ex: 'A faster {processor} matters more for gaming than for reading.'
+  },
+  {
+    id: 'battery-life', cat: 'w3-research', t: 'battery life',
+    ko: '배터리 지속 시간',
+    en: 'the length of time a device can work on one charge',
+    ex: 'Long {battery life} is a must for gamers.'
+  },
+  {
+    id: 'display-quality', cat: 'w3-research', t: 'display quality',
+    ko: '화면 품질',
+    en: 'how good a screen looks in terms of sharpness and colour',
+    ex: 'For streaming, {display quality} comes first.'
+  },
+
+  /* ─────────── 12/12 어휘·표현 확장 34 ─────────── */
+  {
+    id: 'bracket', cat: 'w3-expr', t: 'bracket',
+    ko: '(값의) 구간, 대',
+    en: 'a range between two limits, used to group people or things',
+    ex: 'Which age {bracket} do you fall into?'
+  },
+  {
+    id: 'income-bracket', cat: 'w3-expr', t: 'income bracket',
+    ko: '소득 구간',
+    en: 'a range of income used for classification',
+    ex: 'The ad is aimed at the middle {income bracket}.'
+  },
+  {
+    id: 'tax-bracket', cat: 'w3-expr', t: 'tax bracket',
+    ko: '과세 구간',
+    en: 'a range of income taxed at a particular rate',
+    ex: 'A raise can push you into a higher {tax bracket}.'
+  },
+  {
+    id: 'risk-bracket', cat: 'w3-expr', t: 'risk bracket',
+    ko: '위험 등급',
+    en: 'a category of risk used to set insurance terms',
+    ex: 'New drivers fall into a high {risk bracket}.'
+  },
+  {
+    id: 'spectrum', cat: 'w3-expr', t: 'spectrum',
+    ko: '범위, 스펙트럼',
+    en: 'a range of opinions, qualities or positions between two extremes',
+    ex: 'Where does the product sit on the {spectrum} between cheap and premium?'
+  },
+  {
+    id: 'at-one-end', cat: 'w3-expr', t: 'at one end of the spectrum',
+    ko: '스펙트럼의 한쪽 끝, 양 극단 중 하나',
+    en: 'at one extreme of a range of possibilities',
+    ex: 'At {one end of the spectrum} are premium buyers; at the other, bargain hunters.'
+  },
+  {
+    id: 'fatigue', cat: 'w3-expr', t: 'fatigue',
+    ko: '누적된 피로',
+    en: 'extreme tiredness caused by long or repeated effort',
+    ex: 'Decision {fatigue} makes people put off choosing.'
+  },
+  {
+    id: 'recurring', cat: 'w3-expr', t: 'recurring',
+    ko: '반복되는',
+    en: 'happening again and again',
+    ex: 'It is a {recurring} complaint from younger customers.'
+  },
+  {
+    id: 'gloss-over', cat: 'w3-expr', t: 'gloss over',
+    ko: '문제를 덮어 좋게 말하다',
+    en: 'to avoid talking about something bad, or make it sound better than it is',
+    ex: 'The report {glosses over} the cost of the new line.'
+  },
+  {
+    id: 'inference', cat: 'w3-expr', t: 'make an inference',
+    ko: '추론하다',
+    en: 'to reach a conclusion from evidence that is not stated directly',
+    ex: 'From the answers we can {make an inference} that price is the barrier.'
+  },
+  {
+    id: 'draw-a-conclusion', cat: 'w3-expr', t: 'draw a conclusion',
+    ko: '결론을 내리다',
+    en: 'to form an opinion after considering the facts',
+    ex: 'We can {draw the conclusion} that the line is aimed at the wrong buyers.'
+  },
+  {
+    id: 'trade-off', cat: 'w3-expr', t: 'trade-off',
+    ko: '맞바꿈, 상충 관계',
+    en: 'a situation in which you accept one disadvantage in order to gain an advantage',
+    ex: 'There is a {trade-off} between screen size and portability.'
+  },
+  {
+    id: 'portability', cat: 'w3-expr', t: 'portability',
+    ko: '휴대성',
+    en: 'the quality of being easy to carry',
+    ex: '{Portability} is the tablet’s core advantage over a TV.'
+  },
+  {
+    id: 'gain-traction', cat: 'w3-expr', t: 'gain traction',
+    ko: '반응을 얻다, 탄력을 받다',
+    en: 'to start to be accepted or become popular',
+    ex: 'The new model finally {gained traction} with younger buyers.'
+  },
+  {
+    id: 'bulky', cat: 'w3-expr', t: 'bulky',
+    ko: '부피가 큰',
+    en: 'large and difficult to carry',
+    ex: 'Younger buyers see the device as too big and {bulky}.'
+  },
+  {
+    id: 'overpriced', cat: 'w3-expr', t: 'overpriced',
+    ko: '가격이 지나치게 높은',
+    en: 'costing more than it is worth',
+    ex: 'The line is {overpriced} compared with competitors.'
+  },
+  {
+    id: 'misdirected', cat: 'w3-expr', t: 'misdirected',
+    ko: '방향이 잘못된',
+    en: 'aimed at the wrong people or place',
+    ex: 'The print advertising is {misdirected} toward older buyers.'
+  },
+  {
+    id: 'positioning', cat: 'w3-expr', t: 'positioning',
+    ko: '포지셔닝',
+    en: 'the place a product or brand occupies in customers’ minds',
+    ex: 'Cutting the price would damage the {positioning}.'
+  },
+  {
+    id: 'price-point', cat: 'w3-expr', t: 'price point',
+    ko: '판매 가격대',
+    en: 'the price at which a product is sold, seen as a marketing decision',
+    ex: 'The {price point} should stay high to protect the brand.'
+  },
+  {
+    id: 'lean-model', cat: 'w3-expr', t: 'lean model',
+    ko: '경량 운영 모델',
+    en: 'an operating model with few staff and low fixed costs',
+    ex: 'A {lean model} with one manager and a few freelancers could work in smaller cities.'
+  },
+  {
+    id: 'vetted', cat: 'w3-expr', t: 'vetted',
+    ko: '검증된',
+    en: 'carefully checked for suitability or reliability',
+    ex: 'They only work with {vetted} freelancers.'
+  },
+  {
+    id: 'up-to-date', cat: 'w3-expr', t: 'up to date',
+    ko: '최신의',
+    en: 'having the most recent information or version',
+    ex: 'Make sure the software is {up to date}.'
+  },
+  {
+    id: 'default', cat: 'w3-expr', t: 'default',
+    ko: '기본값',
+    en: 'what happens or is used when no other choice is made',
+    ex: 'Drip coffee is the {default}; capsules are the upgrade.'
+  },
+  {
+    id: 'pay-for-itself', cat: 'w3-expr', t: 'pay for itself',
+    ko: '본전을 뽑다',
+    en: 'to save as much money as it cost',
+    ex: 'The machine {pays for itself} in a few months.'
+  },
+  {
+    id: 'dominant', cat: 'w3-expr', t: 'dominant',
+    ko: '지배적인, 다수를 차지하는',
+    en: 'most common or most important',
+    ex: 'Drip coffee is {dominant} in most American homes.'
+  },
+  {
+    id: 'household', cat: 'w3-expr', t: 'household',
+    ko: '가구',
+    en: 'all the people living together in one house',
+    ex: 'The average {household} owns at least one coffee machine.'
+  },
+  {
+    id: 'i-wonder-if', cat: 'w3-expr', t: 'I wonder if I could ask you…',
+    ko: '혹시 여쭤봐도 될까요',
+    en: 'a very polite way of introducing a question, used when the topic may feel sensitive',
+    ex: '{I wonder if I could ask you} about your current insurance.'
+  },
+  {
+    id: 'would-you-mind', cat: 'w3-expr', t: 'Would you mind telling me…?',
+    ko: '…말씀해 주실 수 있을까요',
+    en: 'a polite request for information that acknowledges the other person’s effort',
+    ex: '{Would you mind telling me} roughly what you pay per month?'
+  },
+  {
+    id: 'could-i-ask', cat: 'w3-expr', t: 'Could I ask…? / Might I ask…?',
+    ko: '…여쭤봐도 될까요',
+    en: 'a softened way of asking a question; might is more cautious than could',
+    ex: '{Might I ask} what made you switch insurers?'
+  },
+  {
+    id: 'sensitive-question', cat: 'w3-expr', t: 'sensitive question',
+    ko: '민감한 질문',
+    en: 'a question that may embarrass someone or feel too personal',
+    ex: 'Income is a {sensitive question}, so ask it indirectly.'
+  },
+  {
+    id: 'soften-a-question', cat: 'w3-expr', t: 'soften a question',
+    ko: '질문을 부드럽게 하다',
+    en: 'to make a question less direct or forceful',
+    ex: 'Adding “I wonder if” {softens the question}.'
+  },
+  {
+    id: 'it-seems-to-me', cat: 'w3-expr', t: 'it seems to me that…',
+    ko: '제가 보기에는 …인 것 같습니다',
+    en: 'used to give an opinion softly without confronting the other person',
+    ex: '{It seems to me that} we are targeting the wrong age group.'
+  },
+  {
+    id: 'i-strongly-feel', cat: 'w3-expr', t: 'I strongly feel that…',
+    ko: '강하게 느낍니다',
+    en: 'used to state an opinion with emphasis and take responsibility for it',
+    ex: '{I strongly feel that} the brand needs a reset.'
+  },
+  {
+    id: 'if-you-ask-me', cat: 'w3-expr', t: 'if you ask me',
+    ko: '내 생각엔 말이야',
+    en: 'used in informal speech to give a strong personal view',
+    ex: '{If you ask me}, they are too big and bulky.'
   },
 ];
