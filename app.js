@@ -1,15 +1,41 @@
-/* 영어수업 단어 퀴즈 — 앱 로직 */
+/* 나의 영어 단어장 — 단어 테스트 앱 로직
+   데이터는 data.js (tools/sync_wordbook.py 가 단어장 시트에서 생성) */
 (function () {
   'use strict';
 
-  var STORE_KEY = 'engQuiz.v1';
+  var STORE_KEY = 'engQuiz.v2';
   var LETTERS = ['A', 'B', 'C', 'D', 'E'];
+  var RECENT_N = 10;
   var app = document.getElementById('app');
 
   var BY_ID = new Map(WORDS.map(function (w) { return [w.id, w]; }));
-  var CAT_BY_ID = new Map(CATEGORIES.map(function (c) { return [c.id, c]; }));
-  if (typeof CURRENT_WEEK !== 'undefined' && CURRENT_WEEK) {
-    CAT_BY_ID.set(CURRENT_WEEK.id, CURRENT_WEEK);
+
+  /* ───────── 출제 범위(풀) ───────── */
+  var POOLS = {
+    all: { name: '전체 단어', tag: '전체', desc: '단어장에 담은 모든 단어' },
+    recent: { name: '최근 담은 단어', tag: '최근', desc: '단어장에 마지막으로 담은 ' + RECENT_N + '개' },
+    learning: { name: '학습중 단어', tag: '학습중', desc: '아직 외우는 중인 단어' },
+    done: { name: '암기완료 단어', tag: '암기완료', desc: '외웠다고 표시한 단어' }
+  };
+  CATEGORIES.forEach(function (c) {
+    POOLS[c.id] = { name: c.name + ' 카테고리', tag: c.name, desc: c.desc };
+  });
+
+  function bySavedDesc(a, b) {
+    return String(b.savedAt || '').localeCompare(String(a.savedAt || '')) || a.t.localeCompare(b.t);
+  }
+
+  function poolFor(key) {
+    if (key === 'all') return WORDS.slice();
+    if (key === 'recent') return WORDS.slice().sort(bySavedDesc).slice(0, RECENT_N);
+    if (key === 'learning') return WORDS.filter(function (w) { return w.status === 'learning'; });
+    if (key === 'done') return WORDS.filter(function (w) { return w.status === 'done'; });
+    return WORDS.filter(function (w) { return w.cat === key; });
+  }
+
+  function poolName(key) {
+    if (key === 'wrong') return '오답 다시 풀기';
+    return POOLS[key] ? POOLS[key].name : '퀴즈';
   }
 
   /* ───────── 저장소 ───────── */
@@ -61,7 +87,7 @@
     for (var i = 0; i < sq.queue.length; i++) {
       var item = sq.queue[i];
       var w = BY_ID.get(item.wid);
-      if (!w) return null;
+      if (!w || !Array.isArray(item.opts) || typeof item.answer !== 'number' || !item.opts[item.answer]) return null;
       queue.push({ w: w, type: item.type, opts: item.opts, correct: item.correct, answer: item.answer });
     }
     return {
@@ -102,11 +128,11 @@
   }
 
   /* ───────── 상태 ───────── */
-  var state = { screen: 'home', mode: 'quiz', catId: 'all', limit: 20, session: null, flash: null };
+  var state = { screen: 'home', mode: 'quiz', catId: 'all', limit: 10, session: null, flash: null };
 
   /* ───────── 유틸 ───────── */
   function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (ch) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
   }
@@ -128,7 +154,6 @@
     }
     return a;
   }
-  function picked(a, n) { return a.slice(0, n); }
 
   /* ───────── 문제 만들기 ───────── */
   /* 보기는 같은 카테고리에서 먼저 고르고, 모자랄 때만 다른 카테고리로 채웁니다. */
@@ -154,13 +179,21 @@
     return out.slice(0, n);
   }
 
-  function makeQuestion(w) {
-    var hasCloze = /\{[^}]+\}/.test(w.ex);
-    var r = Math.random();
-    var type;
-    if (hasCloze) type = r < 0.32 ? 't2k' : (r < 0.66 ? 'd2t' : 'cloze');
-    else type = r < 0.45 ? 't2k' : 'd2t';
+  function uniqueCount(field) {
+    var s = {};
+    WORDS.forEach(function (w) { if (w[field]) s[w[field]] = 1; });
+    return Object.keys(s).length;
+  }
 
+  function makeQuestion(w) {
+    var hasKo = !!w.ko && uniqueCount('ko') >= 4;
+    var hasCloze = /\{[^}]+\}/.test(w.ex || '');
+    var types = [];
+    if (hasKo) { types.push('t2k', 't2k', 'k2t', 'k2t'); }
+    types.push('d2t', 'd2t');
+    if (hasCloze) { types.push('cloze', 'cloze'); }
+
+    var type = types[Math.floor(Math.random() * types.length)];
     var field = type === 't2k' ? 'ko' : 't';
     var correct = w[field];
     var opts = [correct].concat(pickDistractors(w, field, 3));
@@ -168,21 +201,34 @@
     return { w: w, type: type, opts: opts, correct: correct, answer: opts.indexOf(correct) };
   }
 
-  /* ───────── 세션 ───────── */
-  function poolFor(catId) {
-    if (catId === 'all') return WORDS.slice();
-    if (typeof CURRENT_WEEK !== 'undefined' && CURRENT_WEEK && catId === CURRENT_WEEK.id) {
-      if (CURRENT_WEEK.cats && CURRENT_WEEK.cats.length) {
-        return WORDS.filter(function (w) { return CURRENT_WEEK.cats.indexOf(w.cat) !== -1; });
-      }
-      return WORDS.filter(function (w) { return w.week === CURRENT_WEEK.id || CURRENT_WEEK.cats ? CURRENT_WEEK.cats.indexOf(w.cat) !== -1 : true; });
+  /* ───────── 발음 ───────── */
+  function speak(w) {
+    if (!w) return;
+    function tts() {
+      try {
+        if (!window.speechSynthesis) return;
+        var u = new SpeechSynthesisUtterance(w.t);
+        u.lang = 'en-US';
+        u.rate = 0.95;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } catch (e) { /* ignore */ }
     }
-    return WORDS.filter(function (w) { return w.cat === catId; });
+    if (w.au) {
+      try {
+        var a = new Audio(w.au);
+        a.play().catch(tts);
+        return;
+      } catch (e) { /* fall through */ }
+    }
+    tts();
   }
 
+  /* ───────── 세션 ───────── */
   function startQuiz(catId) {
     var items = shuffle(poolFor(catId));
-    if (state.limit && items.length > state.limit) items = picked(items, state.limit);
+    if (!items.length) return;
+    if (state.limit && items.length > state.limit) items = items.slice(0, state.limit);
     launch(items, catId, 'normal');
   }
 
@@ -205,21 +251,39 @@
     window.scrollTo(0, 0);
   }
 
+  function startFlash(catId) {
+    var items = poolFor(catId);
+    if (!items.length) return;
+    state.flash = { catId: catId, items: shuffle(items.slice()), idx: 0, flipped: false };
+    state.screen = 'flash';
+    render();
+    window.scrollTo(0, 0);
+  }
+
   /* ───────── 화면: 홈 ───────── */
+  function cardHTML(o) {
+    return '<button class="cat' + (o.cls ? ' ' + o.cls : '') + '" data-act="start" data-cat="' + o.id + '"' +
+      (o.style ? ' style="' + o.style + '"' : '') + '>' +
+      '<div class="cat-body">' +
+        '<div class="cat-tag">' + esc(o.tag) + '</div>' +
+        '<div class="cat-name">' + esc(o.name) + '</div>' +
+        (o.desc ? '<div class="cat-desc">' + esc(o.desc) + '</div>' : '') +
+      '</div>' +
+      '<div class="cat-right"><span class="cat-n' + (o.hl ? ' highlight' : '') + '">' + o.n + '</span><span class="chev">›</span></div>' +
+    '</button>';
+  }
+
   function homeHTML() {
     var s = stats();
     var wrongN = wrongIds().length;
     var restored = restoreSavedQuiz();
     var resumeCard = '';
     if (restored && state.mode === 'quiz') {
-      var rCatName = restored.mode === 'wrong'
-        ? '오답 다시 풀기'
-        : (restored.catId === 'all' ? '누적 전체 표현' : (CAT_BY_ID.get(restored.catId) ? CAT_BY_ID.get(restored.catId).name : '퀴즈'));
       resumeCard = '<div class="resume-wrap">' +
         '<button class="cat resume" data-act="resume-quiz">' +
           '<div class="cat-body">' +
             '<div class="cat-tag">⏯️ 풀던 퀴즈 이어 풀기</div>' +
-            '<div class="cat-name">' + esc(rCatName) + '</div>' +
+            '<div class="cat-name">' + esc(poolName(restored.catId)) + '</div>' +
             '<div class="cat-desc">' + (restored.idx + 1) + ' / ' + restored.queue.length + '문제 진행 중 · 탭하면 바로 이어서 풀어요</div>' +
           '</div>' +
           '<div class="cat-right"><span class="cat-n">' + (restored.idx + 1) + '/' + restored.queue.length + '</span><span class="chev">›</span></div>' +
@@ -227,34 +291,37 @@
       '</div>';
     }
 
-    var weekCard = '';
-    if (typeof CURRENT_WEEK !== 'undefined' && CURRENT_WEEK) {
-      var weekItems = poolFor(CURRENT_WEEK.id);
-      weekCard = '<button class="cat week-featured" data-act="start" data-cat="' + CURRENT_WEEK.id + '">' +
-        '<div class="cat-body">' +
-          '<div class="cat-tag">⭐ ' + esc(CURRENT_WEEK.tag || '이번 주 테스트') + '</div>' +
-          '<div class="cat-name">' + esc(CURRENT_WEEK.name) + '</div>' +
-          '<div class="cat-desc">' + esc(CURRENT_WEEK.desc) + '</div>' +
-        '</div>' +
-        '<div class="cat-right"><span class="cat-n highlight">' + weekItems.length + '</span><span class="chev">›</span></div>' +
-      '</button>' +
-      '<div class="section-divider"><span>누적 단어장 및 주제별 복습</span></div>';
+    var learnN = poolFor('learning').length;
+    var doneN = poolFor('done').length;
+    var recentN = poolFor('recent').length;
+
+    var featured = '';
+    if (recentN) {
+      featured += cardHTML({
+        id: 'recent', cls: 'week-featured', hl: true,
+        tag: '🆕 방금 담은 단어', name: '최근 담은 단어 ' + recentN + '개',
+        desc: WORDBOOK.recentRange ? WORDBOOK.recentRange + '에 단어장에 추가된 단어' : '단어장에 마지막으로 담은 단어',
+        n: recentN
+      });
+    }
+    if (learnN) {
+      featured += cardHTML({
+        id: 'learning', tag: '📚 학습중', name: '학습중 단어 ' + learnN + '개',
+        desc: '아직 외우는 중 — 먼저 여기부터 돌려 보세요', n: learnN
+      });
+    }
+    if (doneN) {
+      featured += cardHTML({
+        id: 'done', tag: '✅ 암기완료', name: '암기완료 복습 ' + doneN + '개',
+        desc: '외웠다고 표시한 단어 — 가끔 확인용', n: doneN
+      });
     }
 
-    var cards = [{ id: 'all', tag: '누적 전체', name: '누적 전체 표현', desc: '모든 수업 단어를 한곳에 모아 복습', n: WORDS.length }]
+    var cards = [cardHTML({ id: 'all', tag: '전체', name: '전체 단어', desc: '단어장 ' + WORDS.length + '개 전부', n: WORDS.length })]
       .concat(CATEGORIES.map(function (c) {
-        return { id: c.id, tag: c.tag, name: c.name, desc: c.desc, n: poolFor(c.id).length };
-      }))
-      .map(function (c) {
-        return '<button class="cat" data-act="start" data-cat="' + c.id + '">' +
-          '<div class="cat-body">' +
-            '<div class="cat-tag">' + esc(c.tag) + '</div>' +
-            '<div class="cat-name">' + esc(c.name) + '</div>' +
-            '<div class="cat-desc">' + esc(c.desc) + '</div>' +
-          '</div>' +
-          '<div class="cat-right"><span class="cat-n">' + c.n + '</span><span class="chev">›</span></div>' +
-        '</button>';
-      }).join('');
+        var n = poolFor(c.id).length;
+        return cardHTML({ id: c.id, tag: c.name, name: c.name + ' 카테고리', desc: c.desc, n: n });
+      })).join('');
 
     var limitRow = state.mode === 'quiz' ? (
       '<div class="limit">' +
@@ -272,7 +339,7 @@
             '<div class="cat-body">' +
               '<div class="cat-tag">오답 노트</div>' +
               '<div class="cat-name">틀린 것만 다시 풀기</div>' +
-              '<div class="cat-desc">마지막에 틀린 표현 ' + wrongN + '개</div>' +
+              '<div class="cat-desc">마지막에 틀린 단어 ' + wrongN + '개</div>' +
             '</div>' +
             '<div class="cat-right"><span class="cat-n">' + wrongN + '</span><span class="chev">›</span></div>' +
           '</button>'
@@ -280,7 +347,7 @@
             '<div class="cat-body">' +
               '<div class="cat-tag">오답 노트</div>' +
               '<div class="cat-name">틀린 것만 다시 풀기</div>' +
-              '<div class="cat-desc">퀴즈를 풀면 틀린 표현이 여기 모입니다</div>' +
+              '<div class="cat-desc">퀴즈를 풀면 틀린 단어가 여기 모입니다</div>' +
             '</div>' +
             '<div class="cat-right"><span class="cat-n">0</span></div>' +
           '</div>'
@@ -288,14 +355,18 @@
 
     var accText = s.acc === null ? '정답률 기록 없음' : '정답률 ' + s.acc + '%';
     var startHint = state.mode === 'quiz'
-      ? '카테고리를 고르면 바로 ' + (state.limit ? state.limit + '문제' : '전체 문제') + '가 시작됩니다.'
-      : '카테고리를 고르면 카드가 열립니다. 탭해서 뒤집고 좌우로 넘기세요.';
+      ? '범위를 고르면 바로 ' + (state.limit ? state.limit + '문제' : '전체 문제') + '가 시작됩니다.'
+      : '범위를 고르면 카드가 열립니다. 탭해서 뒤집고 좌우로 넘기세요.';
 
     return '<div class="screen home">' +
       '<header class="hero">' +
-        '<div class="eyebrow">1:1 영어수업 복습</div>' +
-        '<h1>단어 퀴즈</h1>' +
-        '<p>' + ((typeof CURRENT_WEEK !== 'undefined' && CURRENT_WEEK && CURRENT_WEEK.sub) ? CURRENT_WEEK.sub : '1:1 영어수업 복습 단어') + '</p>' +
+        '<div class="eyebrow">나의 영어 단어장 · ' + WORDS.length + '개</div>' +
+        '<h1>단어 테스트</h1>' +
+        '<p>단어장에 담은 단어로만 만드는 4지선다 퀴즈와 플래시카드</p>' +
+        '<div class="syncrow">' +
+          '<span>단어장 동기화 ' + esc(WORDBOOK.syncedAt) + '</span>' +
+          '<a href="' + esc(WORDBOOK.url) + '" target="_blank" rel="noopener">단어장 열기 ↗</a>' +
+        '</div>' +
       '</header>' +
       '<div class="seg" role="tablist">' +
         '<button role="tab" class="' + (state.mode === 'quiz' ? 'on' : '') + '" data-act="mode" data-mode="quiz">4지선다 퀴즈</button>' +
@@ -303,11 +374,14 @@
       '</div>' +
       limitRow +
       resumeCard +
-      '<div class="cats">' + weekCard + cards + '</div>' +
+      '<div class="cats">' + featured +
+        '<div class="section-divider"><span>카테고리별</span></div>' +
+        cards +
+      '</div>' +
       wrongCard +
-      '<p class="footnote">' + esc(startHint) + '</p>' +
+      '<p class="footnote">' + esc(startHint) + '<br />단어장에 새 단어를 담으면 다음 동기화 때 이 사이트에 반영됩니다.</p>' +
       '<div class="statsline">' +
-        '<span>학습한 표현 ' + s.studied + ' / ' + s.total + ' · ' + accText + '</span>' +
+        '<span>학습한 단어 ' + s.studied + ' / ' + s.total + ' · ' + accText + '</span>' +
         '<button class="linkbtn" data-act="reset">기록 초기화</button>' +
       '</div>' +
     '</div>';
@@ -321,13 +395,19 @@
         '<div class="qterm">' + esc(w.t) + '</div>' +
         (w.pr ? '<div class="qpron">' + esc(w.pr) + '</div>' : '');
     }
+    if (q.type === 'k2t') {
+      return '<div class="kind">이 뜻에 맞는 단어는?</div>' +
+        '<div class="qtext">' + esc(w.ko) + '</div>';
+    }
     if (q.type === 'd2t') {
-      return '<div class="kind">이 영영 뜻에 맞는 표현은?</div>' +
+      return '<div class="kind">이 영영 뜻에 맞는 단어는?</div>' +
         '<div class="qtext">' + esc(w.en) + '</div>';
     }
-    return '<div class="kind">빈칸에 들어갈 표현은?</div>' +
+    return '<div class="kind">빈칸에 들어갈 단어는?</div>' +
       '<div class="qtext">' + clozeHTML(w.ex) + '</div>';
   }
+
+  var KIND_LABEL = { t2k: '단어 → 뜻', k2t: '뜻 → 단어', d2t: '영영 뜻 → 단어', cloze: '빈칸 → 단어' };
 
   function quizHTML() {
     var s = state.session;
@@ -336,8 +416,7 @@
     var pct = Math.round((s.idx / total) * 100);
     var okN = s.answers.filter(function (a) { return a.ok; }).length;
     var badN = s.answers.length - okN;
-    var catName = s.mode === 'wrong' ? '오답 다시 풀기' : (s.catId === 'all' ? '전체' : CAT_BY_ID.get(s.catId).name);
-    var kind = q.type === 't2k' ? '단어 → 뜻' : (q.type === 'd2t' ? '영영 뜻 → 단어' : '빈칸 → 단어');
+    var kind = KIND_LABEL[q.type] || '문제';
 
     var opts = q.opts.map(function (v, i) {
       var cls = 'opt';
@@ -355,13 +434,17 @@
     var explain = '';
     if (s.answered) {
       var ok = s.chosen === q.answer;
+      var w = q.w;
       explain = '<div class="explain">' +
         '<div class="verdict ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ 정답' : '✕ 아쉬워요') + '</div>' +
-        '<div class="ex-head">' + esc(q.w.t) + '</div>' +
-        (q.w.pr ? '<div class="ex-pron">' + esc(q.w.pr) + '</div>' : '') +
-        '<div class="ex-ko">' + esc(q.w.ko) + '</div>' +
-        '<div class="ex-en">' + esc(q.w.en) + '</div>' +
-        '<div class="ex-line">' + hl(q.w.ex) + '</div>' +
+        '<div class="ex-head">' + esc(w.t) +
+          '<button class="audio" data-act="speak" aria-label="발음 듣기">🔊</button>' +
+        '</div>' +
+        (w.pr ? '<div class="ex-pron">' + esc(w.pr) + (w.pos ? ' · ' + esc(w.pos) : '') + '</div>' : (w.pos ? '<div class="ex-pron">' + esc(w.pos) + '</div>' : '')) +
+        (w.ko ? '<div class="ex-ko">' + esc(w.ko) + '</div>' : '') +
+        (w.en ? '<div class="ex-en">' + esc(w.en) + '</div>' : '') +
+        (w.ex ? '<div class="ex-line">' + hl(w.ex) + '</div>' : '') +
+        (w.memo ? '<div class="ex-memo">내 메모 · ' + esc(w.memo) + '</div>' : '') +
       '</div>';
     }
 
@@ -383,7 +466,7 @@
       '</div>' +
       '<div class="qhead">' +
         '<span class="badge">' + kind + '</span>' +
-        '<span class="qcat">' + esc(catName) + '</span>' +
+        '<span class="qcat">' + esc(poolName(s.catId)) + '</span>' +
       '</div>' +
       '<div class="qcard">' + promptHTML(q) + '</div>' +
       '<div class="options">' + opts + '</div>' +
@@ -408,7 +491,7 @@
 
     var list = missed.length ? (
       '<ul class="missed">' + missed.map(function (w) {
-        return '<li><b>' + esc(w.t) + '</b><span>' + esc(w.ko) + '</span></li>';
+        return '<li><b>' + esc(w.t) + '</b><span>' + esc(w.ko || w.en) + '</span></li>';
       }).join('') + '</ul>'
     ) : '';
 
@@ -429,28 +512,31 @@
   function flashHTML() {
     var f = state.flash;
     var w = f.items[f.idx];
-    var catName = f.catId === 'all' ? '전체' : CAT_BY_ID.get(f.catId).name;
     var body;
 
     if (!f.flipped) {
       body = '<div class="fc-front">' +
         '<div class="term">' + esc(w.t) + '</div>' +
         (w.pr ? '<div class="pron">' + esc(w.pr) + '</div>' : '') +
+        (w.pos ? '<div class="pron">' + esc(w.pos) + '</div>' : '') +
         '<div class="fc-tap">탭해서 뜻 보기</div>' +
       '</div>';
     } else {
       body = '<div class="fc-back">' +
-        '<div class="term">' + esc(w.t) + '</div>' +
-        '<div class="ko">' + esc(w.ko) + '</div>' +
-        '<div class="en">' + esc(w.en) + '</div>' +
-        '<div class="ex">' + hl(w.ex) + '</div>' +
+        '<div class="term">' + esc(w.t) +
+          '<button class="audio" data-act="speak" aria-label="발음 듣기">🔊</button>' +
+        '</div>' +
+        (w.ko ? '<div class="ko">' + esc(w.ko) + '</div>' : '') +
+        (w.en ? '<div class="en">' + esc(w.en) + '</div>' : '') +
+        (w.ex ? '<div class="ex">' + hl(w.ex) + '</div>' : '') +
+        (w.memo ? '<div class="memo">내 메모 · ' + esc(w.memo) + '</div>' : '') +
       '</div>';
     }
 
     return '<div class="screen flash">' +
       '<div class="topbar">' +
         '<button class="iconbtn" data-act="home2" aria-label="홈으로">✕</button>' +
-        '<div style="flex:1;font-size:14px;font-weight:700">' + esc(catName) + '</div>' +
+        '<div style="flex:1;font-size:14px;font-weight:700">' + esc(poolName(f.catId)) + '</div>' +
         '<span class="counter">' + (f.idx + 1) + ' / ' + f.items.length + '</span>' +
       '</div>' +
       '<div class="flashcard' + (f.flipped ? ' flip' : '') + '" data-act="flip">' + body + '</div>' +
@@ -532,6 +618,12 @@
     f.idx = n;
     f.flipped = false;
     render();
+  }
+
+  function currentWord() {
+    if (state.screen === 'quiz' && state.session) return state.session.queue[state.session.idx].w;
+    if (state.screen === 'flash' && state.flash) return state.flash.items[state.flash.idx];
+    return null;
   }
 
   var lastTouch = 0;
@@ -626,6 +718,10 @@
       case 'flip':
         toggleFlip();
         break;
+      case 'speak':
+        e.stopPropagation();
+        speak(currentWord());
+        break;
       case 'prev':
         flashStep(-1);
         break;
@@ -642,15 +738,6 @@
     }
   });
 
-  function startFlash(catId) {
-    var items = poolFor(catId);
-    if (!items.length) return;
-    state.flash = { catId: catId, items: shuffle(items.slice()), idx: 0, flipped: false };
-    state.screen = 'flash';
-    render();
-    window.scrollTo(0, 0);
-  }
-
   document.addEventListener('keydown', function (e) {
     if (state.screen === 'quiz' && state.session) {
       var s = state.session;
@@ -659,10 +746,13 @@
         if (i < s.queue[s.idx].opts.length) answer(i);
       } else if (e.key === 'Enter') {
         if (s.answered) { e.preventDefault(); next(); }
+      } else if (e.key === 's') {
+        speak(currentWord());
       }
     } else if (state.screen === 'flash') {
       if (e.key === 'ArrowRight') flashStep(1);
       else if (e.key === 'ArrowLeft') flashStep(-1);
+      else if (e.key === 's') speak(currentWord());
       else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleFlip(); }
     }
   });
@@ -676,8 +766,10 @@
 
   /* 콘솔에서 상태를 확인할 때 쓰는 디버그 핸들 (앱 동작에는 영향 없음) */
   window.__engQuiz = {
-    state: state, store: function () { return store; },
+    state: state, store: function () { return store; }, pools: POOLS,
+    wordbook: WORDBOOK, words: WORDS, categories: CATEGORIES,
     render: render, startQuiz: startQuiz, startWrong: startWrong, startFlash: startFlash,
-    answer: answer, next: next, toggleFlip: toggleFlip, flashStep: flashStep, stats: stats
+    answer: answer, next: next, toggleFlip: toggleFlip, flashStep: flashStep, stats: stats,
+    poolFor: poolFor, makeQuestion: makeQuestion
   };
 })();

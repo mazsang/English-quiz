@@ -1,4 +1,4 @@
-/* 영어수업 단어 퀴즈 */
+/* 나의 영어 단어장 — 단어 테스트 */
 :root {
   --bg: #f4f6fa;
   --surface: #ffffff;
@@ -71,6 +71,14 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; }
 }
 .hero h1 { margin: 6px 0 6px; font-size: 30px; letter-spacing: -.03em; line-height: 1.2; }
 .hero p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+.syncrow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 12px; font-size: 11.5px; color: var(--muted);
+}
+.syncrow span { background: var(--surface-2); border-radius: 999px; padding: 4px 10px; }
+.syncrow a { color: var(--brand); font-weight: 700; text-decoration: none; border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--line)); border-radius: 999px; padding: 4px 10px; }
+.syncrow a:active { opacity: .7; }
 
 .seg {
   display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
@@ -218,6 +226,14 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; }
   font-size: 14px; line-height: 1.55; color: var(--text);
 }
 .ex-line b { color: var(--brand); font-weight: 800; }
+.ex-memo { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+
+.audio {
+  border: 0; background: var(--surface-2); color: var(--muted);
+  border-radius: 999px; width: 30px; height: 30px; font-size: 14px; line-height: 1;
+  display: inline-grid; place-items: center; vertical-align: middle; margin-left: 8px;
+}
+.audio:active { transform: scale(.94); }
 
 .bottombar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -284,6 +300,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; }
 .fc-back .en { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
 .fc-back .ex { margin-top: 14px; padding: 12px 14px; background: var(--surface-2); border-radius: 12px; font-size: 14px; line-height: 1.55; }
 .fc-back .ex b { color: var(--brand); font-weight: 800; }
+.fc-back .memo { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
 
 .flashnav { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
 .flashnav .nav {

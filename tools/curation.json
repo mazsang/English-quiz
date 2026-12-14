@@ -1,0 +1,202 @@
+{
+  "_note": "나의 영어 단어장(Vocab Builder)에는 영영 뜻만 있어서, 퀴즈의 '한글 뜻'과 빈칸 예문을 여기서 관리합니다. 단어장에 새 단어를 담으면 이 파일에 ko/ex를 추가하고 tools/sync_wordbook.py를 다시 실행하세요. ko가 없는 단어는 영영 뜻→단어 / 빈칸 문제로만 출제됩니다.",
+  "words": {
+    "debunk": {
+      "ko": "폭로하다, (거짓을) 까발리다",
+      "ex": "The explosion story was thoroughly {debunked} on National Public Radio in November 1999.",
+      "exSrc": "wordbook"
+    },
+    "prosperous": {
+      "ko": "번영하는, 번창한",
+      "ex": "Trading Babe Ruth was far more {prosperous} for the Yankees than for the Red Sox.",
+      "exSrc": "wordbook"
+    },
+    "flinch": {
+      "ko": "움찔하다, 주춤하다",
+      "ex": "My eye doctor hates the {flinch} I have every time he tries to get near my eyes.",
+      "exSrc": "wordbook"
+    },
+    "envision": {
+      "ko": "마음속으로 그리다, 상상하다",
+      "ex": "It is hard to {envision} the office without him.",
+      "exSrc": "added"
+    },
+    "excessive": {
+      "ko": "과도한, 지나친",
+      "ex": "{Excessive} drinking can damage your liver.",
+      "exSrc": "wordbook"
+    },
+    "endangered": {
+      "ko": "위험에 빠뜨리다 · 멸종 위기의",
+      "ex": "Sea turtles are {endangered} by coastal development.",
+      "exSrc": "added"
+    },
+    "devastating": {
+      "ko": "파괴적인, 큰 충격을 주는",
+      "ex": "The flood had a {devastating} effect on the village.",
+      "exSrc": "added"
+    },
+    "prohibition": {
+      "ko": "금지, 금지령",
+      "ex": "The {prohibition} on single-use plastics starts next month.",
+      "exSrc": "added"
+    },
+    "fathom": {
+      "ko": "헤아리다, 이해하다",
+      "memo": "명사로는 수심 단위(약 1.8m)",
+      "ex": "I still cannot {fathom} why they rejected our offer.",
+      "exSrc": "added"
+    },
+    "hindsight": {
+      "ko": "뒤늦은 깨달음, 사후 판단",
+      "memo": "in hindsight 돌이켜 보면",
+      "ex": "In {hindsight}, I should have quit that job sooner.",
+      "exSrc": "wordbook"
+    },
+    "contingency": {
+      "ko": "우발 상황, 뜻밖의 사태",
+      "memo": "contingency plan 비상계획",
+      "ex": "Every project needs a {contingency} plan for sudden costs.",
+      "exSrc": "added"
+    },
+    "mishap": {
+      "ko": "불상사, 뜻밖의 사고",
+      "ex": "Since the {mishap} with the banana peel, he watches his step.",
+      "exSrc": "wordbook"
+    },
+    "ostensibly": {
+      "ko": "표면상으로는, 겉보기에는",
+      "memo": "표면적으로는",
+      "ex": "The movie is {ostensibly} fiction, but apparently there is some fact in it.",
+      "exSrc": "wordbook"
+    },
+    "unfathomable": {
+      "ko": "헤아릴 수 없는, 이해할 수 없는",
+      "memo": "이해할 수 없는, 헤아릴 수 없는",
+      "ex": "The sheer numbers they attacked with were {unfathomable}.",
+      "exSrc": "wordbook"
+    },
+    "deceptive": {
+      "ko": "기만적인, 속이는",
+      "memo": "기만적인, 속이는",
+      "ex": "Appearances can be {deceptive}.",
+      "exSrc": "wordbook"
+    },
+    "truncate": {
+      "ko": "잘라내다, 줄이다",
+      "ex": "The editor had to {truncate} the article to fit the page limit.",
+      "exSrc": "wordbook"
+    },
+    "spectator": {
+      "ko": "관중, 구경꾼",
+      "ex": "Every {spectator} stood up when the goal went in.",
+      "exSrc": "added"
+    },
+    "preposterous": {
+      "ko": "터무니없는, 황당한",
+      "memo": "상식이나 이치에 어긋나 황당한",
+      "ex": "The idea that we could finish the audit in one day is {preposterous}.",
+      "exSrc": "added"
+    },
+    "abundance": {
+      "ko": "풍부함, 다량",
+      "ex": "There is an {abundance} of fresh fruit in summer.",
+      "exSrc": "wordbook"
+    },
+    "prosaic": {
+      "ko": "평범한, 재미없는",
+      "memo": "평범하고 재미없는 현실적인",
+      "ex": "I was simply making the {prosaic} point that we are running late.",
+      "exSrc": "wordbook"
+    },
+    "superlative": {
+      "ko": "최상급, 최고의",
+      "ex": "The {superlative} of \"big\" is \"biggest\".",
+      "exSrc": "wordbook"
+    },
+    "annoyance": {
+      "ko": "짜증, 성가심",
+      "ex": "The constant noise from the street is a real {annoyance}.",
+      "exSrc": "added"
+    },
+    "sleek": {
+      "ko": "매끈한, 세련된",
+      "ex": "The new phone has a {sleek} aluminium body.",
+      "exSrc": "added"
+    },
+    "osmosis": {
+      "ko": "삼투 · (무의식적) 습득",
+      "memo": "삼투",
+      "ex": "I was reading about chickens, and I guess I learned about hawks through {osmosis}.",
+      "exSrc": "wordbook"
+    },
+    "avalanche": {
+      "ko": "눈사태, (쏟아지는) 큰 물결",
+      "memo": "산사태",
+      "ex": "An {avalanche} closed the mountain road for two days.",
+      "exSrc": "added"
+    },
+    "nudge": {
+      "ko": "(살짝) 밀다, 쿡 찌르다",
+      "ex": "She gave me a gentle {nudge} to remind me of the deadline.",
+      "exSrc": "added"
+    },
+    "mayhem": {
+      "ko": "대혼란, 아수라장",
+      "ex": "In all the {mayhem}, some children were separated from their partners.",
+      "exSrc": "wordbook"
+    },
+    "contemplate": {
+      "ko": "심사숙고하다, 고려하다",
+      "ex": "I {contemplated} doing the project myself, but it would have taken too long.",
+      "exSrc": "wordbook"
+    },
+    "penchant": {
+      "ko": "강한 선호, 애호",
+      "memo": "무언가에 향한 강한 선호도",
+      "ex": "He has a {penchant} for fine wine.",
+      "exSrc": "wordbook"
+    },
+    "saturate": {
+      "ko": "적시다, 포화시키다",
+      "ex": "The market is {saturated} with cheap electronics.",
+      "exSrc": "wordbook"
+    },
+    "succinct": {
+      "ko": "간결한, 요점을 찌르는",
+      "ex": "Please keep the summary {succinct} and to the point.",
+      "exSrc": "added"
+    },
+    "eloquent": {
+      "ko": "유창한, 설득력 있는",
+      "ex": "She gave an {eloquent} speech at the opening ceremony.",
+      "exSrc": "added"
+    },
+    "enormously": {
+      "ko": "엄청나게, 대단히",
+      "ex": "Costs have risen {enormously}.",
+      "exSrc": "wordbook"
+    },
+    "soaring": {
+      "ko": "치솟는, 급등하는",
+      "ex": "Our revenue is {soaring}.",
+      "exSrc": "wordbook"
+    },
+    "vicariously": {
+      "ko": "대리로, 간접적으로",
+      "memo": "live vicariously through somebody",
+      "ex": "She was living {vicariously} through her children.",
+      "exSrc": "wordbook"
+    },
+    "designated": {
+      "ko": "지정된, 지명된",
+      "ex": "Each department must assign a {designated} representative to attend the weekly meeting.",
+      "exSrc": "wordbook"
+    },
+    "articulate": {
+      "ko": "조리 있는, 분명한 · 또렷하게 발음하다",
+      "ex": "She's a bright, {articulate} young woman.",
+      "exSrc": "wordbook"
+    }
+  }
+}
