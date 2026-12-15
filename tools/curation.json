@@ -197,6 +197,41 @@
       "ko": "조리 있는, 분명한 · 또렷하게 발음하다",
       "ex": "She's a bright, {articulate} young woman.",
       "exSrc": "wordbook"
+    },
+    "destitute": {
+      "ko": "빈곤한, (…이) 결여된",
+      "memo": "destitute of ~이 없는",
+      "ex": "The flood left thousands of families {destitute}.",
+      "exSrc": "added"
+    },
+    "thrust": {
+      "ko": "세게 밀다, 찌르다 · (억지로) 떠맡기다",
+      "memo": "thrust something upon somebody ~을 떠맡기다",
+      "ex": "He resented the extra duties that had been {thrust} upon him.",
+      "exSrc": "added"
+    },
+    "candid": {
+      "ko": "솔직한, 숨김없는 · 꾸밈없는",
+      "memo": "candid photo 자연스러운 사진",
+      "ex": "To be {candid}, I don't think the plan will work.",
+      "exSrc": "added"
+    },
+    "stratify": {
+      "ko": "층을 이루다, 계층화하다",
+      "ex": "In this cut you can see how the sedimentary rock layers have been clearly {stratified}.",
+      "exSrc": "wordbook"
+    },
+    "hand-me-down": {
+      "ko": "물려받은 옷(물건), 헌 옷",
+      "memo": "형·누나가 입던 옷을 동생이 물려받을 때",
+      "ex": "These shoes are a {hand-me-down} from my older brother.",
+      "exSrc": "added"
+    },
+    "ponder": {
+      "ko": "심사숙고하다, 곰곰이 생각하다",
+      "memo": "ponder over/about",
+      "ex": "He paused to {ponder} whether to accept the offer.",
+      "exSrc": "added"
     }
   }
 }

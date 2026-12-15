@@ -8,22 +8,28 @@ const WORDBOOK = {
   title: '나의 영어 단어장 (Vocab Builder)',
   sheetId: '1Bb3HxPmkDUeaOpDwNVIfUlDus9YZwkOQ4Zz7GrIL2oc',
   url: 'https://script.google.com/macros/s/AKfycbyZ7IUkfCgfXBkCDtITBSm1s8b-eY05TarEDk_YUhdvpYXW9hkgXBYTeMIU213B52L0/exec',
-  syncedAt: '2026-12-15 08:01',
-  total: 37,
-  learning: 29,
+  syncedAt: '2026-12-16 08:03',
+  total: 43,
+  learning: 35,
   done: 8,
   recentCount: 10,
-  recentRange: '12/12~12/15'
+  recentRange: '12/14~12/16'
 };
 
 const CATEGORIES = [
-  { id: "books", name: "Books", tag: "Books 카테고리", desc: "18개 · prosperous · debunk · flinch 등" },
+  { id: "books", name: "Books", tag: "Books 카테고리", desc: "24개 · destitute · thrust · candid 등" },
   { id: "study", name: "Study", tag: "Study 카테고리", desc: "8개 · sleek · penchant · saturate 등" },
   { id: "work", name: "Work", tag: "Work 카테고리", desc: "1개 · designated" },
   { id: "etc", name: "ETC", tag: "ETC 카테고리", desc: "10개 · deceptive · truncate · spectator 등" }
 ];
 
 const WORDS = [
+  { id: "destitute", t: "destitute", pr: "/ˈdɛstɪtjuːt/", pos: "adjective", ko: "빈곤한, (…이) 결여된", memo: "destitute of ~이 없는", en: "(followed by the preposition \"of\") Lacking something; devoid", en2: "Lacking money; poor, impoverished", ex: "The flood left thousands of families {destitute}.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/destitute-uk.mp3", cat: "books", status: "learning", savedAt: "2026-12-16 07:35" },
+  { id: "thrust", t: "thrust", pr: "/θɹʌst/", pos: "noun", ko: "세게 밀다, 찌르다 · (억지로) 떠맡기다", memo: "thrust something upon somebody ~을 떠맡기다", en: "An attack made by moving the sword parallel to its length and landing with the point.", en2: "A push, stab, or lunge forward (the act thereof.)", ex: "He resented the extra duties that had been {thrust} upon him.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/thrust-us.mp3", cat: "books", status: "learning", savedAt: "2026-12-15 20:06" },
+  { id: "candid", t: "candid", pr: "/ˈkæn.dɪd/", pos: "noun, adjective", ko: "솔직한, 숨김없는 · 꾸밈없는", memo: "candid photo 자연스러운 사진", en: "A spontaneous or unposed photograph.", en2: "Impartial and free from prejudice.", ex: "To be {candid}, I don't think the plan will work.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/candid-us.mp3", cat: "books", status: "learning", savedAt: "2026-12-15 20:04" },
+  { id: "stratify", t: "stratify", pos: "verb", ko: "층을 이루다, 계층화하다", en: "To become separated out into distinct layers or strata.", en2: "To separate out into distinct layers or strata.", ex: "In this cut you can see how the sedimentary rock layers have been clearly {stratified}.", exSrc: "wordbook", cat: "books", status: "learning", savedAt: "2026-12-15 19:55" },
+  { id: "hand-me-down", t: "hand me down", pos: "Noun", ko: "물려받은 옷(물건), 헌 옷", memo: "형·누나가 입던 옷을 동생이 물려받을 때", en: "[Noun] An item that is passed along for someone else to use.", en2: "[Noun] A piece of clothing or other item which has been outgrown by an older sibling and passed down to a younger one.", ex: "These shoes are a {hand-me-down} from my older brother.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-15 19:52" },
+  { id: "ponder", t: "ponder", pr: "/ˈpɒn.də(ɹ)/", pos: "noun, verb", ko: "심사숙고하다, 곰곰이 생각하다", memo: "ponder over/about", en: "A period of deep thought.", en2: "To wonder, think of deeply", ex: "He paused to {ponder} whether to accept the offer.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/ponder-us.mp3", cat: "books", status: "learning", savedAt: "2026-12-15 19:45" },
   { id: "prosperous", t: "prosperous", pr: "/ˈpɹɒs.p(ə.)ɹəs/", pos: "adjective", ko: "번영하는, 번창한", en: "Characterized by success", en2: "Well off; affluent", ex: "Trading Babe Ruth was far more {prosperous} for the Yankees than for the Red Sox.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/prosperous-us.mp3", cat: "books", status: "learning", savedAt: "2026-12-15 07:36" },
   { id: "debunk", t: "debunk", pr: "/diːˈbʊŋk/", pos: "verb", ko: "폭로하다, (거짓을) 까발리다", en: "To discredit, or expose to ridicule the falsehood or the exaggerated claims of something.", ex: "The explosion story was thoroughly {debunked} on National Public Radio in November 1999.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/debunk-au.mp3", cat: "books", status: "learning", savedAt: "2026-12-15 07:36" },
   { id: "flinch", t: "flinch", pr: "/flɪntʃ/", pos: "noun", ko: "움찔하다, 주춤하다", en: "A reflexive jerking away.", en2: "The slipping of the foot from a ball, when attempting to give a tight croquet.", ex: "My eye doctor hates the {flinch} I have every time he tries to get near my eyes.", exSrc: "wordbook", cat: "books", status: "learning", savedAt: "2026-12-14 22:09" },
