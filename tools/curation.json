@@ -232,6 +232,79 @@
       "memo": "ponder over/about",
       "ex": "He paused to {ponder} whether to accept the offer.",
       "exSrc": "added"
+    },
+    "staging-room": {
+      "ko": "모델하우스처럼 꾸며 놓은 방 · 대기실",
+      "memo": "home staging 집 보여주기용 인테리어",
+      "ex": "Before the open house, the living room was styled as a {staging room} to impress buyers.",
+      "exSrc": "added"
+    },
+    "overlook": {
+      "ko": "내려다보다 · 간과하다",
+      "memo": "간과하다(놓치다) · 명사로는 전망 좋은 곳",
+      "ex": "Our hotel room {overlooks} the lake.",
+      "exSrc": "wordbook"
+    },
+    "comprehend": {
+      "ko": "이해하다, 파악하다",
+      "ex": "I just can't {comprehend} how someone could be a butcher and vegetarian at the same time.",
+      "exSrc": "wordbook"
+    },
+    "agonizing": {
+      "ko": "고통스러운, 괴로운 · 극심한",
+      "memo": "육체적·정신적 고통이나 깊은 고민을 안겨주는",
+      "ex": "The wait for the test results was {agonizing}.",
+      "exSrc": "added"
+    },
+    "stoicism": {
+      "ko": "스토아 철학 · 고통을 묵묵히 견디는 태도",
+      "memo": "고통이나 시련을 묵묵히 감내하는 성질이나 태도",
+      "ex": "He accepted the bad news with {stoicism} and said nothing.",
+      "exSrc": "added"
+    },
+    "plummet": {
+      "ko": "곤두박질치다, 급락하다",
+      "memo": "명사로는 추(plumb bob)",
+      "ex": "House prices have {plummeted} over the past year.",
+      "exSrc": "added"
+    },
+    "ahead-of-the-curve": {
+      "ko": "남들보다 앞선, 시대를 앞서는",
+      "ex": "Our company is {ahead of the curve} on AI adoption.",
+      "exSrc": "added"
+    },
+    "back-to-the-drawing-board": {
+      "ko": "처음부터 다시, 원점에서 다시",
+      "ex": "Well, that didn't work at all, so it's {back to the drawing board}, I guess.",
+      "exSrc": "wordbook"
+    },
+    "bring-to-the-table": {
+      "ko": "내놓다, 기여하다 · (논의에) 제시하다",
+      "memo": "내가 내놓는 능력, 기술, 지식, 경험",
+      "ex": "What skills do you {bring to the table}?",
+      "exSrc": "added"
+    },
+    "all-hands-on-deck": {
+      "ko": "전원 총동원, 모두 손을 모아라",
+      "memo": "배에서 전 선원을 갑판으로 모으라는 신호에서 유래",
+      "ex": "With the deadline moved up, it's {all hands on deck} this weekend.",
+      "exSrc": "added"
+    },
+    "beat-around-the-bush": {
+      "ko": "빙빙 돌려 말하다, 요점을 피하다",
+      "ex": "Just stop {beating around the bush} and tell me what the problem is!",
+      "exSrc": "wordbook"
+    },
+    "talk-at-cross-purpose": {
+      "ko": "서로 다른 얘기를 하다, 말이 엇갈리다",
+      "memo": "보통 at cross purposes로 씀",
+      "ex": "We kept {talking at cross purpose} — he meant the Seoul office, and I meant the Busan one.",
+      "exSrc": "added"
+    },
+    "put-someone-in-the-picture": {
+      "ko": "상황을 알려주다, 사정을 설명해 주다",
+      "ex": "Let me {put you in the picture} before the meeting starts.",
+      "exSrc": "added"
     }
   }
 }

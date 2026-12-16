@@ -8,22 +8,35 @@ const WORDBOOK = {
   title: '나의 영어 단어장 (Vocab Builder)',
   sheetId: '1Bb3HxPmkDUeaOpDwNVIfUlDus9YZwkOQ4Zz7GrIL2oc',
   url: 'https://script.google.com/macros/s/AKfycbyZ7IUkfCgfXBkCDtITBSm1s8b-eY05TarEDk_YUhdvpYXW9hkgXBYTeMIU213B52L0/exec',
-  syncedAt: '2026-12-16 08:03',
-  total: 43,
-  learning: 35,
+  syncedAt: '2026-12-17 06:03',
+  total: 56,
+  learning: 48,
   done: 8,
   recentCount: 10,
-  recentRange: '12/14~12/16'
+  recentRange: '12/16~12/16'
 };
 
 const CATEGORIES = [
-  { id: "books", name: "Books", tag: "Books 카테고리", desc: "24개 · destitute · thrust · candid 등" },
-  { id: "study", name: "Study", tag: "Study 카테고리", desc: "8개 · sleek · penchant · saturate 등" },
+  { id: "books", name: "Books", tag: "Books 카테고리", desc: "29개 · staging room · overlook · comprehend 등" },
+  { id: "study", name: "Study", tag: "Study 카테고리", desc: "16개 · plummet · ahead of the curve · back to the drawing board 등" },
   { id: "work", name: "Work", tag: "Work 카테고리", desc: "1개 · designated" },
   { id: "etc", name: "ETC", tag: "ETC 카테고리", desc: "10개 · deceptive · truncate · spectator 등" }
 ];
 
 const WORDS = [
+  { id: "staging-room", t: "staging room", pos: "idiom", ko: "모델하우스처럼 꾸며 놓은 방 · 대기실", memo: "home staging 집 보여주기용 인테리어", en: "모델하우스처럼 예쁘게 꾸며놓은 방", ex: "Before the open house, the living room was styled as a {staging room} to impress buyers.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-16 20:50" },
+  { id: "overlook", t: "overlook", pr: "/əʊvəˈlʊk/", pos: "noun, verb", ko: "내려다보다 · 간과하다", memo: "간과하다(놓치다) · 명사로는 전망 좋은 곳", en: "A vista or point that gives a beautiful view.", en2: "To offer a view (of something) from a higher position.", ex: "Our hotel room {overlooks} the lake.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/overlook-us.mp3", cat: "books", status: "learning", savedAt: "2026-12-16 20:46" },
+  { id: "comprehend", t: "comprehend", pos: "Verb", ko: "이해하다, 파악하다", en: "[Verb] To understand or grasp fully and thoroughly ; to plumb .", en2: "[Verb] To include , comprise ; to contain .", ex: "I just can't {comprehend} how someone could be a butcher and vegetarian at the same time.", exSrc: "wordbook", cat: "books", status: "learning", savedAt: "2026-12-16 20:45" },
+  { id: "agonizing", t: "agonizing", pos: "verb", ko: "고통스러운, 괴로운 · 극심한", memo: "육체적·정신적 고통이나 깊은 고민을 안겨주는", en: "To writhe with agony; to suffer violent anguish.", en2: "To struggle; to wrestle; to strive desperately, whether mentally or physically.", ex: "The wait for the test results was {agonizing}.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-16 20:30" },
+  { id: "stoicism", t: "stoicism", pr: "/ˈstoʊɪsɪzəm/", pos: "noun", ko: "스토아 철학 · 고통을 묵묵히 견디는 태도", memo: "고통이나 시련을 묵묵히 감내하는 성질이나 태도", en: "A school of philosophy popularized during the Roman Empire that emphasized reason as a means of understanding the natural state of things, or logos, and as a means of freeing oneself from emotional distress.", en2: "A real or pretended indifference to pleasure or pain; insensibility; impassiveness.", ex: "He accepted the bad news with {stoicism} and said nothing.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-16 18:48" },
+  { id: "plummet", t: "plummet", pr: "/ˈplʌm.ət/", pos: "noun", ko: "곤두박질치다, 급락하다", memo: "명사로는 추(plumb bob)", en: "A piece of lead attached to a line, used in sounding the depth of water, a plumb bob or a plumb line", en2: "Hence, any weight", ex: "House prices have {plummeted} over the past year.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/plummet-us.mp3", cat: "study", status: "learning", savedAt: "2026-12-16 17:56" },
+  { id: "ahead-of-the-curve", t: "ahead of the curve", pos: "Prepositional phrase", ko: "남들보다 앞선, 시대를 앞서는", en: "[Prepositional phrase] Changing before competitors.", en2: "[Prepositional phrase] Above average ; generally performing well.", ex: "Our company is {ahead of the curve} on AI adoption.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-16 17:55" },
+  { id: "back-to-the-drawing-board", t: "back to the drawing board", pos: "adverb", ko: "처음부터 다시, 원점에서 다시", en: "Back to the beginning following an unsuccessful attempt.", ex: "Well, that didn't work at all, so it's {back to the drawing board}, I guess.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/back%20to%20the%20drawing%20board-au.mp3", cat: "study", status: "learning", savedAt: "2026-12-16 17:54" },
+  { id: "bring-to-the-table", t: "bring to the table", pos: "Verb", ko: "내놓다, 기여하다 · (논의에) 제시하다", memo: "내가 내놓는 능력, 기술, 지식, 경험", en: "[Verb] To contribute (something) to a joint effort or discussion .", ex: "What skills do you {bring to the table}?", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-16 17:52" },
+  { id: "talk-at-cross-purpose", t: "talk at cross purpose", pos: "idiom", ko: "서로 다른 얘기를 하다, 말이 엇갈리다", memo: "보통 at cross purposes로 씀", en: "서로 다른 얘기를 하고 있다", ex: "We kept {talking at cross purpose} — he meant the Seoul office, and I meant the Busan one.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-16 17:51" },
+  { id: "beat-around-the-bush", t: "beat around the bush", pos: "Verb", ko: "빙빙 돌려 말하다, 요점을 피하다", en: "[Verb] To treat a topic, but omit its main points , often intentionally .", en2: "[Verb] To delay or avoid talking about something difficult or unpleasant.", ex: "Just stop {beating around the bush} and tell me what the problem is!", exSrc: "wordbook", cat: "study", status: "learning", savedAt: "2026-12-16 17:51" },
+  { id: "all-hands-on-deck", t: "all hands on deck", pos: "interjection", ko: "전원 총동원, 모두 손을 모아라", memo: "배에서 전 선원을 갑판으로 모으라는 신호에서 유래", en: "An order, on board ship, for all seamen of all watches to muster on deck immediately; normally shortened to \"All hands\"", en2: "(by extension) A call for everyone to participate in something.", ex: "With the deadline moved up, it's {all hands on deck} this weekend.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-16 17:51" },
+  { id: "put-someone-in-the-picture", t: "put someone in the picture", pos: "idiom", ko: "상황을 알려주다, 사정을 설명해 주다", en: "상황을 알려주다", ex: "Let me {put you in the picture} before the meeting starts.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-16 17:50" },
   { id: "destitute", t: "destitute", pr: "/ˈdɛstɪtjuːt/", pos: "adjective", ko: "빈곤한, (…이) 결여된", memo: "destitute of ~이 없는", en: "(followed by the preposition \"of\") Lacking something; devoid", en2: "Lacking money; poor, impoverished", ex: "The flood left thousands of families {destitute}.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/destitute-uk.mp3", cat: "books", status: "learning", savedAt: "2026-12-16 07:35" },
   { id: "thrust", t: "thrust", pr: "/θɹʌst/", pos: "noun", ko: "세게 밀다, 찌르다 · (억지로) 떠맡기다", memo: "thrust something upon somebody ~을 떠맡기다", en: "An attack made by moving the sword parallel to its length and landing with the point.", en2: "A push, stab, or lunge forward (the act thereof.)", ex: "He resented the extra duties that had been {thrust} upon him.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/thrust-us.mp3", cat: "books", status: "learning", savedAt: "2026-12-15 20:06" },
   { id: "candid", t: "candid", pr: "/ˈkæn.dɪd/", pos: "noun, adjective", ko: "솔직한, 숨김없는 · 꾸밈없는", memo: "candid photo 자연스러운 사진", en: "A spontaneous or unposed photograph.", en2: "Impartial and free from prejudice.", ex: "To be {candid}, I don't think the plan will work.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/candid-us.mp3", cat: "books", status: "learning", savedAt: "2026-12-15 20:04" },
