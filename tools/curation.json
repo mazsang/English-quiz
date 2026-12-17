@@ -1,6 +1,92 @@
 {
   "_note": "나의 영어 단어장(Vocab Builder)에는 영영 뜻만 있어서, 퀴즈의 '한글 뜻'과 빈칸 예문을 여기서 관리합니다. 단어장에 새 단어를 담으면 이 파일에 ko/ex를 추가하고 tools/sync_wordbook.py를 다시 실행하세요. ko가 없는 단어는 영영 뜻→단어 / 빈칸 문제로만 출제됩니다.",
   "words": {
+    "disrupt": {
+      "ko": "혼란에 빠뜨리다, 방해하다 · 중단시키다",
+      "ex": "Work on the tunnel was {disrupted} by a strike.",
+      "exSrc": "wordbook"
+    },
+    "abbreviation": {
+      "ko": "약어, 줄임말 · 축약",
+      "ex": "'Dr' is the usual {abbreviation} for 'doctor'.",
+      "exSrc": "added"
+    },
+    "jargon": {
+      "ko": "전문 용어, 업계 은어",
+      "memo": "특정 분야나 집단만 쓰는 알아듣기 어려운 말",
+      "ex": "The report was full of technical {jargon} that nobody outside the team could follow.",
+      "exSrc": "added"
+    },
+    "digress": {
+      "ko": "(본론에서) 벗어나다, 곁길로 새다",
+      "memo": "digress from the main point 본론에서 벗어나다",
+      "ex": "Sorry to {digress}, but a similar case happened at our Busan office last year.",
+      "exSrc": "added"
+    },
+    "untenable": {
+      "ko": "(주장·입장을) 유지할 수 없는, 방어할 수 없는",
+      "memo": "논리적으로 지킬 수 없어 물러나야 하는 주장·입장",
+      "ex": "The theory of cold fusion was {untenable}.",
+      "exSrc": "wordbook"
+    },
+    "forfeit": {
+      "ko": "(벌로 잃는) 몰수품, 벌금 · 상실",
+      "memo": "동사로는 '(권리·자격을) 박탈당하다, 잃다'",
+      "ex": "He who murders pays the {forfeit} of his own life.",
+      "exSrc": "wordbook"
+    },
+    "staff-poaching": {
+      "ko": "인력 빼가기, 직원 스카우트 경쟁",
+      "ex": "The tech giant was accused of aggressive {staff poaching} after hiring ten senior engineers from its main competitor.",
+      "exSrc": "wordbook"
+    },
+    "to-exploit": {
+      "ko": "(자원·기회를) 최대한 활용하다 · (사람·약점을) 착취·악용하다",
+      "ex": "Laws exist to stop companies from {exploiting} workers.",
+      "exSrc": "wordbook"
+    },
+    "reluctant": {
+      "ko": "꺼리는, 내키지 않는, 마지못해 하는",
+      "memo": "be reluctant to do ~하기를 꺼리다",
+      "ex": "She was {reluctant} to lend him the money.",
+      "exSrc": "wordbook"
+    },
+    "extrovert": {
+      "ko": "외향적인 사람 · 외향적인",
+      "memo": "반대말은 introvert(내향적인 사람)",
+      "ex": "As an {extrovert}, she gets her energy from being around people.",
+      "exSrc": "added"
+    },
+    "red-tape": {
+      "ko": "관료적 형식주의, 과도한 행정 절차",
+      "memo": "get bogged down in red tape 서류·절차에 발목 잡히다",
+      "ex": "All the {red tape} and paperwork that goes on there prevents any progress.",
+      "exSrc": "wordbook"
+    },
+    "income-bracket": {
+      "ko": "소득 구간, 소득 계층",
+      "memo": "the lowest income bracket 최저 소득 구간",
+      "ex": "Families in the lowest {income bracket} pay little or no tax.",
+      "exSrc": "added"
+    },
+    "obsolete": {
+      "ko": "구식의, 더 이상 쓰이지 않는",
+      "memo": "12/12 수업: up to date ↔ outdated ↔ obsolete(완전히 폐기된)",
+      "ex": "It is speculated that, within a few years, the Internet's speedy delivery of news worldwide will make newspapers {obsolete}.",
+      "exSrc": "wordbook"
+    },
+    "at-the-end-of-the-spectrum": {
+      "ko": "스펙트럼의 한쪽 끝에 있는, 극단에 위치한",
+      "memo": "보통 at the other end of the spectrum 다른 한쪽 극단",
+      "ex": "These budget models sit {at the end of the spectrum} where price matters more than anything else.",
+      "exSrc": "added"
+    },
+    "turn-the-tables": {
+      "ko": "판세를 뒤집다, 역전하다",
+      "memo": "turn the tables on somebody ~에게 역전하다",
+      "ex": "After trailing for most of the match, they {turned the tables} in the final ten minutes.",
+      "exSrc": "added"
+    },
     "debunk": {
       "ko": "폭로하다, (거짓을) 까발리다",
       "ex": "The explosion story was thoroughly {debunked} on National Public Radio in November 1999.",
@@ -305,6 +391,17 @@
       "ko": "상황을 알려주다, 사정을 설명해 주다",
       "ex": "Let me {put you in the picture} before the meeting starts.",
       "exSrc": "added"
+    },
+    "put-off": {
+      "ko": "미루다, (일을) 질질 끌다 · (사람을) 얼버무려 보내다",
+      "memo": "put off ~ing / put somebody off",
+      "ex": "They decided to {put off} the product launch until spring.",
+      "exSrc": "added"
+    },
+    "draw-up": {
+      "ko": "(서류를) 작성하다, 기초하다 · (대형을) 정렬시키다",
+      "ex": "I asked my lawyer to {draw up} a new will.",
+      "exSrc": "wordbook"
     }
   }
 }
