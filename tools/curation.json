@@ -402,6 +402,69 @@
       "ko": "(서류를) 작성하다, 기초하다 · (대형을) 정렬시키다",
       "ex": "I asked my lawyer to {draw up} a new will.",
       "exSrc": "wordbook"
+    },
+    "foster": {
+      "ko": "양육하다, 육성하다 · 위탁 부모",
+      "memo": "동사로 '(아이를) 맡아 기르다, (발전을) 촉진하다' · 명사로는 위탁 부모",
+      "ex": "Some {fosters} end up adopting.",
+      "exSrc": "wordbook"
+    },
+    "intuitive": {
+      "ko": "직관적인, 본능적으로 아는",
+      "memo": "명사로는 '직관이 뛰어난 사람'(드묾)",
+      "ex": "The {intuitive} response turned out to be correct.",
+      "exSrc": "wordbook"
+    },
+    "surge": {
+      "ko": "급증, 쇄도 · (감정이) 솟구침",
+      "memo": "동사로는 '급증하다, 밀려들다' · a surge of excitement 흥분이 솟구치다",
+      "ex": "He felt a {surge} of excitement.",
+      "exSrc": "wordbook"
+    },
+    "vibrant": {
+      "ko": "활기찬, 생기 넘치는 · 선명한",
+      "ex": "He has a {vibrant} personality.",
+      "exSrc": "wordbook"
+    },
+    "subtle": {
+      "ko": "미묘한, 섬세한 · 교묘한",
+      "ex": "The difference is {subtle}, but you can hear it if you listen carefully.",
+      "exSrc": "wordbook"
+    },
+    "cluttered": {
+      "ko": "어수선한, 잡동사니가 쌓인 · 어지럽히다",
+      "memo": "clutter (명) 잡동사니 · be cluttered with ~로 어수선하다",
+      "ex": "His desk was {cluttered} with old papers and coffee cups.",
+      "exSrc": "added"
+    },
+    "immaculate": {
+      "ko": "티 없이 깨끗한, 흠 없는 · 완벽한",
+      "ex": "Thou sheer, {immaculate} and silver fountain. — Shakespeare, Richard II, V-iii.",
+      "exSrc": "wordbook"
+    },
+    "cramped": {
+      "ko": "비좁은, 협소한 · 쥐가 난",
+      "memo": "a cramped room 비좁은 방 · 동사 cramp는 '근육에 쥐가 나다, 경련을 일으키다'",
+      "ex": "We spent the night in a {cramped} little room with no window.",
+      "exSrc": "added"
+    },
+    "dim": {
+      "ko": "어둑한, 희미한 · 어둡게 하다",
+      "memo": "dim the lights 조명을 어둡게 하다 · 형용사 '어둑한'이 가장 흔한 뜻",
+      "ex": "He {dimmed} the lights and put on soft music.",
+      "exSrc": "wordbook"
+    },
+    "tidy": {
+      "ko": "깔끔한, 정돈된 · 책상 정리함",
+      "memo": "동사로는 '정리하다(tidy up)' · 명사 desk tidy는 책상 위 문구 정리함",
+      "ex": "a desk {tidy}",
+      "exSrc": "wordbook"
+    },
+    "garble": {
+      "ko": "횡설수설, 알아듣기 어려운 말 · 왜곡하다, 뒤섞다",
+      "memo": "주로 동사로 '메시지·말을 뒤섞어 알아보지 못하게 하다'",
+      "ex": "The phone line was so bad that his words were completely {garbled}.",
+      "exSrc": "added"
     }
   }
 }

@@ -8,22 +8,33 @@ const WORDBOOK = {
   title: '나의 영어 단어장 (Vocab Builder)',
   sheetId: '1Bb3HxPmkDUeaOpDwNVIfUlDus9YZwkOQ4Zz7GrIL2oc',
   url: 'https://script.google.com/macros/s/AKfycbyZ7IUkfCgfXBkCDtITBSm1s8b-eY05TarEDk_YUhdvpYXW9hkgXBYTeMIU213B52L0/exec',
-  syncedAt: '2026-12-18 06:06',
-  total: 73,
-  learning: 65,
+  syncedAt: '2026-12-20 06:02',
+  total: 84,
+  learning: 76,
   done: 8,
   recentCount: 10,
-  recentRange: '12/17~12/17'
+  recentRange: '12/19~12/19'
 };
 
 const CATEGORIES = [
   { id: "books", name: "Books", tag: "Books 카테고리", desc: "29개 · staging room · overlook · comprehend 등" },
-  { id: "study", name: "Study", tag: "Study 카테고리", desc: "29개 · put off · disrupt · abbreviation 등" },
+  { id: "study", name: "Study", tag: "Study 카테고리", desc: "40개 · foster · intuitive · Surge 등" },
   { id: "work", name: "Work", tag: "Work 카테고리", desc: "3개 · untenable · forfeit · designated" },
   { id: "etc", name: "ETC", tag: "ETC 카테고리", desc: "12개 · draw up · turn the tables · deceptive 등" }
 ];
 
 const WORDS = [
+  { id: "foster", t: "foster", pr: "/ˈfɒstə/", pos: "noun", ko: "양육하다, 육성하다 · 위탁 부모", memo: "동사로 '(아이를) 맡아 기르다, (발전을) 촉진하다' · 명사로는 위탁 부모", en: "A foster parent.", en2: "The care given to another; guardianship.", ex: "Some {fosters} end up adopting.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/foster-au.mp3", cat: "study", status: "learning", savedAt: "2026-12-19 21:37" },
+  { id: "intuitive", t: "intuitive", pr: "/ɪnˈtjuːɪtɪv/", pos: "noun, adjective", ko: "직관적인, 본능적으로 아는", memo: "명사로는 '직관이 뛰어난 사람'(드묾)", en: "One who has (especially parapsychological) intuition.", en2: "Spontaneous, without requiring conscious thought.", ex: "The {intuitive} response turned out to be correct.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/intuitive-us.mp3", cat: "study", status: "learning", savedAt: "2026-12-19 09:10" },
+  { id: "surge", t: "Surge", pos: "Noun", ko: "급증, 쇄도 · (감정이) 솟구침", memo: "동사로는 '급증하다, 밀려들다' · a surge of excitement 흥분이 솟구치다", en: "[Noun] A sudden transient rush , flood or increase .", en2: "[Noun] The maximum amplitude of a vehicle's forward/backward oscillation.", ex: "He felt a {surge} of excitement.", exSrc: "wordbook", cat: "study", status: "learning", savedAt: "2026-12-19 09:05" },
+  { id: "vibrant", t: "vibrant", pr: "/ˈvaɪbɹənt/", pos: "adjective", ko: "활기찬, 생기 넘치는 · 선명한", en: "Pulsing with energy or activity.", en2: "Lively and vigorous.", ex: "He has a {vibrant} personality.", exSrc: "wordbook", cat: "study", status: "learning", savedAt: "2026-12-19 09:00" },
+  { id: "subtle", t: "subtle", pr: "/ˈsʌt(ə)l/", pos: "adjective", ko: "미묘한, 섬세한 · 교묘한", en: "Hard to grasp; not obvious or easily understood; barely noticeable.", en2: "(of a thing) Cleverly contrived.", ex: "The difference is {subtle}, but you can hear it if you listen carefully.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/subtle-us.mp3", cat: "study", status: "learning", savedAt: "2026-12-19 08:53" },
+  { id: "immaculate", t: "immaculate", pr: "/ɪˈmækjəlɪt/", pos: "adjective", ko: "티 없이 깨끗한, 흠 없는 · 완벽한", en: "Having no stain or blemish; spotless, undefiled, clear, clean, pure.", en2: "Lacking spots, blotches, or other markings; spotless; unspotted.", ex: "Thou sheer, {immaculate} and silver fountain. — Shakespeare, Richard II, V-iii.", exSrc: "wordbook", cat: "study", status: "learning", savedAt: "2026-12-19 08:50" },
+  { id: "cluttered", t: "cluttered", pos: "verb", ko: "어수선한, 잡동사니가 쌓인 · 어지럽히다", memo: "clutter (명) 잡동사니 · be cluttered with ~로 어수선하다", en: "To fill something with clutter.", en2: "To clot or coagulate, like blood.", ex: "His desk was {cluttered} with old papers and coffee cups.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-19 08:50" },
+  { id: "cramped", t: "cramped", pr: "/kɹæmpt/", pos: "verb", ko: "비좁은, 협소한 · 쥐가 난", memo: "a cramped room 비좁은 방 · 동사 cramp는 '근육에 쥐가 나다, 경련을 일으키다'", en: "(of a muscle) To contract painfully and uncontrollably.", en2: "To affect with cramps or spasms.", ex: "We spent the night in a {cramped} little room with no window.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-19 08:44" },
+  { id: "dim", t: "dim", pr: "/dɪm/", pos: "noun, verb", ko: "어둑한, 희미한 · 어둡게 하다", memo: "dim the lights 조명을 어둡게 하다 · 형용사 '어둑한'이 가장 흔한 뜻", en: "Dimness.", en2: "To make something less bright.", ex: "He {dimmed} the lights and put on soft music.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/dim-us.mp3", cat: "study", status: "learning", savedAt: "2026-12-19 08:42" },
+  { id: "tidy", t: "tidy", pr: "/ˈtaɪdi/", pos: "noun", ko: "깔끔한, 정돈된 · 책상 정리함", memo: "동사로는 '정리하다(tidy up)' · 명사 desk tidy는 책상 위 문구 정리함", en: "A tabletop container for pens and stationery.", en2: "A cover, often of tatting, drawn work, or other ornamental work, for the back of a chair, the arms of a sofa, etc.", ex: "a desk {tidy}", exSrc: "wordbook", cat: "study", status: "learning", savedAt: "2026-12-19 08:40" },
+  { id: "garble", t: "garble", pr: "/ˈɡɑː(ɹ)bəl/", pos: "noun", ko: "횡설수설, 알아듣기 어려운 말 · 왜곡하다, 뒤섞다", memo: "주로 동사로 '메시지·말을 뒤섞어 알아보지 못하게 하다'", en: "Confused or unintelligible speech.", en2: "Refuse; rubbish.", ex: "The phone line was so bad that his words were completely {garbled}.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-19 08:17" },
   { id: "put-off", t: "put off", pos: "verb", ko: "미루다, (일을) 질질 끌다 · (사람을) 얼버무려 보내다", memo: "put off ~ing / put somebody off", en: "To procrastinate.", en2: "To delay (a task, event, etc.).", ex: "They decided to {put off} the product launch until spring.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/put%20off-au.mp3", cat: "study", status: "learning", savedAt: "2026-12-17 19:41" },
   { id: "draw-up", t: "draw up", pos: "verb", ko: "(서류를) 작성하다, 기초하다 · (대형을) 정렬시키다", en: "To compose (a document), especially following a standard form.", en2: "To arrange in order or formation.", ex: "I asked my lawyer to {draw up} a new will.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-17 19:40" },
   { id: "disrupt", t: "disrupt", pr: "/dɪsˈɹʌpt/", pos: "verb", ko: "혼란에 빠뜨리다, 방해하다 · 중단시키다", en: "To throw into confusion or disorder.", en2: "To interrupt or impede.", ex: "Work on the tunnel was {disrupted} by a strike.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/disrupt-us.mp3", cat: "study", status: "learning", savedAt: "2026-12-17 19:13" },
