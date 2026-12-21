@@ -8,22 +8,27 @@ const WORDBOOK = {
   title: '나의 영어 단어장 (Vocab Builder)',
   sheetId: '1Bb3HxPmkDUeaOpDwNVIfUlDus9YZwkOQ4Zz7GrIL2oc',
   url: 'https://script.google.com/macros/s/AKfycbyZ7IUkfCgfXBkCDtITBSm1s8b-eY05TarEDk_YUhdvpYXW9hkgXBYTeMIU213B52L0/exec',
-  syncedAt: '2026-12-20 06:02',
-  total: 84,
-  learning: 76,
+  syncedAt: '2026-12-22 06:07',
+  total: 89,
+  learning: 81,
   done: 8,
   recentCount: 10,
-  recentRange: '12/19~12/19'
+  recentRange: '12/19~12/21'
 };
 
 const CATEGORIES = [
-  { id: "books", name: "Books", tag: "Books 카테고리", desc: "29개 · staging room · overlook · comprehend 등" },
+  { id: "books", name: "Books", tag: "Books 카테고리", desc: "34개 · scold · intolerable · recessions 등" },
   { id: "study", name: "Study", tag: "Study 카테고리", desc: "40개 · foster · intuitive · Surge 등" },
   { id: "work", name: "Work", tag: "Work 카테고리", desc: "3개 · untenable · forfeit · designated" },
   { id: "etc", name: "ETC", tag: "ETC 카테고리", desc: "12개 · draw up · turn the tables · deceptive 등" }
 ];
 
 const WORDS = [
+  { id: "scold", t: "scold", pr: "/skəʊld/", pos: "verb", ko: "꾸짖다, 야단치다", memo: "scold somebody for ~ing ~한 일로 꾸짖다 · 시트 영영뜻은 scald(데다)의 것이 잘못 들어옴", en: "To burn with hot liquid.", en2: "To heat almost to boiling.", ex: "The teacher {scolded} him for being late to class.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/scold-us.mp3", cat: "books", status: "learning", savedAt: "2026-12-21 19:03" },
+  { id: "intolerable", t: "intolerable", pr: "/ɪnˈtɒləɹəbl̩/", pos: "adjective", ko: "견딜 수 없는, 참을 수 없는", memo: "intolerable pain 참을 수 없는 고통 · 동사 tolerate 참다", en: "Not tolerable; not capable of being borne or endured", en2: "Extremely offensive or insulting.", ex: "The heat in the factory became {intolerable} by midday.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-21 19:02" },
+  { id: "recessions", t: "recessions", pos: "noun", ko: "경기 침체, 불경기 (recession의 복수형)", memo: "economic recession 경제 침체 · 시트 영영뜻 첫 줄은 receding(후퇴) 뜻", en: "The act or an instance of receding or withdrawing.", en2: "A period of reduced economic activity", ex: "Many small businesses closed during the last two {recessions}.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-21 18:59" },
+  { id: "pessimistic", t: "pessimistic", pr: "/ˌpɛ.səˈmɪs.tɪk/", pos: "adjective", ko: "비관적인, 염세적인", memo: "pessimist 비관론자 · 반대말 optimistic 낙관적인", en: "Marked by pessimism and little hopefulness; expecting the worst.", en2: "Pertaining to the worst-case scenario.", ex: "Analysts gave a {pessimistic} forecast for next year's sales.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-21 18:55" },
+  { id: "disseminate", t: "disseminate", pr: "/dɪˈsɛmɪˌneɪt/", pos: "verb", ko: "퍼뜨리다, 보급하다 · 유포하다", memo: "disseminate information 정보를 보급하다", en: "To sow and scatter principles, ideas, opinions, etc, or concrete things, for growth and propagation, like seeds.", en2: "To become widespread.", ex: "The agency will {disseminate} the new safety guidelines to all member companies.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/disseminate-uk.mp3", cat: "books", status: "learning", savedAt: "2026-12-21 18:54" },
   { id: "foster", t: "foster", pr: "/ˈfɒstə/", pos: "noun", ko: "양육하다, 육성하다 · 위탁 부모", memo: "동사로 '(아이를) 맡아 기르다, (발전을) 촉진하다' · 명사로는 위탁 부모", en: "A foster parent.", en2: "The care given to another; guardianship.", ex: "Some {fosters} end up adopting.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/foster-au.mp3", cat: "study", status: "learning", savedAt: "2026-12-19 21:37" },
   { id: "intuitive", t: "intuitive", pr: "/ɪnˈtjuːɪtɪv/", pos: "noun, adjective", ko: "직관적인, 본능적으로 아는", memo: "명사로는 '직관이 뛰어난 사람'(드묾)", en: "One who has (especially parapsychological) intuition.", en2: "Spontaneous, without requiring conscious thought.", ex: "The {intuitive} response turned out to be correct.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/intuitive-us.mp3", cat: "study", status: "learning", savedAt: "2026-12-19 09:10" },
   { id: "surge", t: "Surge", pos: "Noun", ko: "급증, 쇄도 · (감정이) 솟구침", memo: "동사로는 '급증하다, 밀려들다' · a surge of excitement 흥분이 솟구치다", en: "[Noun] A sudden transient rush , flood or increase .", en2: "[Noun] The maximum amplitude of a vehicle's forward/backward oscillation.", ex: "He felt a {surge} of excitement.", exSrc: "wordbook", cat: "study", status: "learning", savedAt: "2026-12-19 09:05" },

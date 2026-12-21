@@ -465,6 +465,36 @@
       "memo": "주로 동사로 '메시지·말을 뒤섞어 알아보지 못하게 하다'",
       "ex": "The phone line was so bad that his words were completely {garbled}.",
       "exSrc": "added"
+    },
+    "scold": {
+      "ko": "꾸짖다, 야단치다",
+      "memo": "scold somebody for ~ing ~한 일로 꾸짖다 · 시트 영영뜻은 scald(데다)의 것이 잘못 들어옴",
+      "ex": "The teacher {scolded} him for being late to class.",
+      "exSrc": "added"
+    },
+    "pessimistic": {
+      "ko": "비관적인, 염세적인",
+      "memo": "pessimist 비관론자 · 반대말 optimistic 낙관적인",
+      "ex": "Analysts gave a {pessimistic} forecast for next year's sales.",
+      "exSrc": "added"
+    },
+    "recessions": {
+      "ko": "경기 침체, 불경기 (recession의 복수형)",
+      "memo": "economic recession 경제 침체 · 시트 영영뜻 첫 줄은 receding(후퇴) 뜻",
+      "ex": "Many small businesses closed during the last two {recessions}.",
+      "exSrc": "added"
+    },
+    "intolerable": {
+      "ko": "견딜 수 없는, 참을 수 없는",
+      "memo": "intolerable pain 참을 수 없는 고통 · 동사 tolerate 참다",
+      "ex": "The heat in the factory became {intolerable} by midday.",
+      "exSrc": "added"
+    },
+    "disseminate": {
+      "ko": "퍼뜨리다, 보급하다 · 유포하다",
+      "memo": "disseminate information 정보를 보급하다",
+      "ex": "The agency will {disseminate} the new safety guidelines to all member companies.",
+      "exSrc": "added"
     }
   }
 }
