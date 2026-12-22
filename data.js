@@ -8,23 +8,23 @@ const WORDBOOK = {
   title: '나의 영어 단어장 (Vocab Builder)',
   sheetId: '1Bb3HxPmkDUeaOpDwNVIfUlDus9YZwkOQ4Zz7GrIL2oc',
   url: 'https://script.google.com/macros/s/AKfycbyZ7IUkfCgfXBkCDtITBSm1s8b-eY05TarEDk_YUhdvpYXW9hkgXBYTeMIU213B52L0/exec',
-  syncedAt: '2026-12-22 06:07',
-  total: 89,
-  learning: 81,
+  syncedAt: '2026-12-23 06:05',
+  total: 88,
+  learning: 80,
   done: 8,
   recentCount: 10,
-  recentRange: '12/19~12/21'
+  recentRange: '12/19~12/22'
 };
 
 const CATEGORIES = [
-  { id: "books", name: "Books", tag: "Books 카테고리", desc: "34개 · scold · intolerable · recessions 등" },
-  { id: "study", name: "Study", tag: "Study 카테고리", desc: "40개 · foster · intuitive · Surge 등" },
+  { id: "books", name: "Books", tag: "Books 카테고리", desc: "33개 · intolerable · recessions · pessimistic 등" },
+  { id: "study", name: "Study", tag: "Study 카테고리", desc: "40개 · at cross purposes · foster · intuitive 등" },
   { id: "work", name: "Work", tag: "Work 카테고리", desc: "3개 · untenable · forfeit · designated" },
   { id: "etc", name: "ETC", tag: "ETC 카테고리", desc: "12개 · draw up · turn the tables · deceptive 등" }
 ];
 
 const WORDS = [
-  { id: "scold", t: "scold", pr: "/skəʊld/", pos: "verb", ko: "꾸짖다, 야단치다", memo: "scold somebody for ~ing ~한 일로 꾸짖다 · 시트 영영뜻은 scald(데다)의 것이 잘못 들어옴", en: "To burn with hot liquid.", en2: "To heat almost to boiling.", ex: "The teacher {scolded} him for being late to class.", exSrc: "added", au: "https://api.dictionaryapi.dev/media/pronunciations/en/scold-us.mp3", cat: "books", status: "learning", savedAt: "2026-12-21 19:03" },
+  { id: "at-cross-purposes", t: "at cross purposes", pos: "Noun", ko: "서로 다른 얘기를 하다, 말이 엇갈리다", memo: "be at cross purposes (with ~와) 말이 엇갈리다 · 원래 talk at cross purposes로도 씀", en: "[Noun] plural of cross purpose .", en2: "[Noun] Conflicting, or contrary meanings or ideas , usually arising unintentionally .", ex: "We kept talking {at cross purposes} because we were looking at different reports.", exSrc: "wordbook", cat: "study", status: "learning", savedAt: "2026-12-22 12:41" },
   { id: "intolerable", t: "intolerable", pr: "/ɪnˈtɒləɹəbl̩/", pos: "adjective", ko: "견딜 수 없는, 참을 수 없는", memo: "intolerable pain 참을 수 없는 고통 · 동사 tolerate 참다", en: "Not tolerable; not capable of being borne or endured", en2: "Extremely offensive or insulting.", ex: "The heat in the factory became {intolerable} by midday.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-21 19:02" },
   { id: "recessions", t: "recessions", pos: "noun", ko: "경기 침체, 불경기 (recession의 복수형)", memo: "economic recession 경제 침체 · 시트 영영뜻 첫 줄은 receding(후퇴) 뜻", en: "The act or an instance of receding or withdrawing.", en2: "A period of reduced economic activity", ex: "Many small businesses closed during the last two {recessions}.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-21 18:59" },
   { id: "pessimistic", t: "pessimistic", pr: "/ˌpɛ.səˈmɪs.tɪk/", pos: "adjective", ko: "비관적인, 염세적인", memo: "pessimist 비관론자 · 반대말 optimistic 낙관적인", en: "Marked by pessimism and little hopefulness; expecting the worst.", en2: "Pertaining to the worst-case scenario.", ex: "Analysts gave a {pessimistic} forecast for next year's sales.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-21 18:55" },
@@ -66,7 +66,6 @@ const WORDS = [
   { id: "ahead-of-the-curve", t: "ahead of the curve", pos: "Prepositional phrase", ko: "남들보다 앞선, 시대를 앞서는", en: "[Prepositional phrase] Changing before competitors.", en2: "[Prepositional phrase] Above average ; generally performing well.", ex: "Our company is {ahead of the curve} on AI adoption.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-16 17:55" },
   { id: "back-to-the-drawing-board", t: "back to the drawing board", pos: "adverb", ko: "처음부터 다시, 원점에서 다시", en: "Back to the beginning following an unsuccessful attempt.", ex: "Well, that didn't work at all, so it's {back to the drawing board}, I guess.", exSrc: "wordbook", au: "https://api.dictionaryapi.dev/media/pronunciations/en/back%20to%20the%20drawing%20board-au.mp3", cat: "study", status: "learning", savedAt: "2026-12-16 17:54" },
   { id: "bring-to-the-table", t: "bring to the table", pos: "Verb", ko: "내놓다, 기여하다 · (논의에) 제시하다", memo: "내가 내놓는 능력, 기술, 지식, 경험", en: "[Verb] To contribute (something) to a joint effort or discussion .", ex: "What skills do you {bring to the table}?", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-16 17:52" },
-  { id: "talk-at-cross-purpose", t: "talk at cross purpose", pos: "idiom", ko: "서로 다른 얘기를 하다, 말이 엇갈리다", memo: "보통 at cross purposes로 씀", en: "서로 다른 얘기를 하고 있다", ex: "We kept {talking at cross purpose} — he meant the Seoul office, and I meant the Busan one.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-16 17:51" },
   { id: "beat-around-the-bush", t: "beat around the bush", pos: "Verb", ko: "빙빙 돌려 말하다, 요점을 피하다", en: "[Verb] To treat a topic, but omit its main points , often intentionally .", en2: "[Verb] To delay or avoid talking about something difficult or unpleasant.", ex: "Just stop {beating around the bush} and tell me what the problem is!", exSrc: "wordbook", cat: "study", status: "learning", savedAt: "2026-12-16 17:51" },
   { id: "all-hands-on-deck", t: "all hands on deck", pos: "interjection", ko: "전원 총동원, 모두 손을 모아라", memo: "배에서 전 선원을 갑판으로 모으라는 신호에서 유래", en: "An order, on board ship, for all seamen of all watches to muster on deck immediately; normally shortened to \"All hands\"", en2: "(by extension) A call for everyone to participate in something.", ex: "With the deadline moved up, it's {all hands on deck} this weekend.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-16 17:51" },
   { id: "put-someone-in-the-picture", t: "put someone in the picture", pos: "idiom", ko: "상황을 알려주다, 사정을 설명해 주다", en: "상황을 알려주다", ex: "Let me {put you in the picture} before the meeting starts.", exSrc: "added", cat: "study", status: "learning", savedAt: "2026-12-16 17:50" },

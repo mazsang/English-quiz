@@ -1,6 +1,12 @@
 {
   "_note": "나의 영어 단어장(Vocab Builder)에는 영영 뜻만 있어서, 퀴즈의 '한글 뜻'과 빈칸 예문을 여기서 관리합니다. 단어장에 새 단어를 담으면 이 파일에 ko/ex를 추가하고 tools/sync_wordbook.py를 다시 실행하세요. ko가 없는 단어는 영영 뜻→단어 / 빈칸 문제로만 출제됩니다.",
   "words": {
+    "at-cross-purposes": {
+      "ko": "서로 다른 얘기를 하다, 말이 엇갈리다",
+      "memo": "be at cross purposes (with ~와) 말이 엇갈리다 · 원래 talk at cross purposes로도 씀",
+      "ex": "We kept talking {at cross purposes} because we were looking at different reports.",
+      "exSrc": "wordbook"
+    },
     "disrupt": {
       "ko": "혼란에 빠뜨리다, 방해하다 · 중단시키다",
       "ex": "Work on the tunnel was {disrupted} by a strike.",
@@ -381,12 +387,6 @@
       "ex": "Just stop {beating around the bush} and tell me what the problem is!",
       "exSrc": "wordbook"
     },
-    "talk-at-cross-purpose": {
-      "ko": "서로 다른 얘기를 하다, 말이 엇갈리다",
-      "memo": "보통 at cross purposes로 씀",
-      "ex": "We kept {talking at cross purpose} — he meant the Seoul office, and I meant the Busan one.",
-      "exSrc": "added"
-    },
     "put-someone-in-the-picture": {
       "ko": "상황을 알려주다, 사정을 설명해 주다",
       "ex": "Let me {put you in the picture} before the meeting starts.",
@@ -464,12 +464,6 @@
       "ko": "횡설수설, 알아듣기 어려운 말 · 왜곡하다, 뒤섞다",
       "memo": "주로 동사로 '메시지·말을 뒤섞어 알아보지 못하게 하다'",
       "ex": "The phone line was so bad that his words were completely {garbled}.",
-      "exSrc": "added"
-    },
-    "scold": {
-      "ko": "꾸짖다, 야단치다",
-      "memo": "scold somebody for ~ing ~한 일로 꾸짖다 · 시트 영영뜻은 scald(데다)의 것이 잘못 들어옴",
-      "ex": "The teacher {scolded} him for being late to class.",
       "exSrc": "added"
     },
     "pessimistic": {
