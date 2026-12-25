@@ -8,22 +8,32 @@ const WORDBOOK = {
   title: '나의 영어 단어장 (Vocab Builder)',
   sheetId: '1Bb3HxPmkDUeaOpDwNVIfUlDus9YZwkOQ4Zz7GrIL2oc',
   url: 'https://script.google.com/macros/s/AKfycbyZ7IUkfCgfXBkCDtITBSm1s8b-eY05TarEDk_YUhdvpYXW9hkgXBYTeMIU213B52L0/exec',
-  syncedAt: '2026-12-23 06:05',
-  total: 88,
-  learning: 80,
+  syncedAt: '2026-12-26 06:08',
+  total: 98,
+  learning: 90,
   done: 8,
   recentCount: 10,
-  recentRange: '12/19~12/22'
+  recentRange: '12/25~12/25'
 };
 
 const CATEGORIES = [
   { id: "books", name: "Books", tag: "Books 카테고리", desc: "33개 · intolerable · recessions · pessimistic 등" },
   { id: "study", name: "Study", tag: "Study 카테고리", desc: "40개 · at cross purposes · foster · intuitive 등" },
   { id: "work", name: "Work", tag: "Work 카테고리", desc: "3개 · untenable · forfeit · designated" },
-  { id: "etc", name: "ETC", tag: "ETC 카테고리", desc: "12개 · draw up · turn the tables · deceptive 등" }
+  { id: "etc", name: "ETC", tag: "ETC 카테고리", desc: "22개 · spread oneself too thin · play it by ear · out of the woods 등" }
 ];
 
 const WORDS = [
+  { id: "spread-oneself-too-thin", t: "spread oneself too thin", pos: "Idiom", ko: "너무 많은 일을 벌여 감당이 안 되다, 손을 너무 넓게 벌리다", memo: "spread yourself too thin (over/across ~에) · '얇게 펴 바르다'에서 유래", en: "[Idiom] To try to do too many things at the same time, so that you cannot give enough time or attention to any of them.", ex: "I've been {spreading myself too thin} across too many projects.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-25 14:44" },
+  { id: "play-it-by-ear", t: "play it by ear", pos: "Idiom", ko: "상황을 봐 가며 하다, 임기응변으로 대처하다", memo: "원래 '악보 없이 귀로 듣고 연주하다'에서 유래", en: "[Idiom] To decide how to deal with a situation as it develops, rather than acting according to a plan.", ex: "Let's {play it by ear} and see what the client says at the meeting.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-25 14:44" },
+  { id: "out-of-the-woods", t: "out of the woods", pos: "Idiom", ko: "위기를 넘기다, 고비를 넘기다", memo: "보통 부정형 (not) out of the woods yet 아직 안심하기 이르다", en: "[Idiom] Out of danger or difficulty, though not necessarily fully recovered.", ex: "We're not {out of the woods} yet, so let's keep monitoring the risk.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-25 14:44" },
+  { id: "on-the-line", t: "on the line", pos: "Idiom", ko: "위험에 놓인, 걸려 있는", memo: "be on the line 위태롭다 · put something on the line ~을 걸다", en: "[Idiom] At serious risk of being harmed, lost, or damaged.", ex: "Our reputation is {on the line} with this launch.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-25 14:44" },
+  { id: "jump-the-gun", t: "jump the gun", pos: "Idiom", ko: "너무 성급하게 행동하다, 김칫국 마시다", memo: "출발 신호 전에 달려 나가는 데서 유래 · jump the gun on ~을 성급히 결정하다", en: "[Idiom] To do something too soon, especially without thinking carefully about it.", ex: "Let's not {jump the gun} before the board approves it.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-25 14:44" },
+  { id: "hang-on", t: "hang on", pos: "Idiom", ko: "잠깐만, 잠시 기다리다 · 버티다, 계속하다", memo: "전화할 때 '잠깐만요' · hang on to ~을 꽉 잡고 놓지 않다", en: "[Idiom] To wait for a short time, or to continue in a difficult situation.", ex: "{Hang on} a second, let me pull up the spreadsheet.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-25 14:44" },
+  { id: "get-the-ball-rolling", t: "get the ball rolling", pos: "Idiom", ko: "일을 시작하다, 시동을 걸다", memo: "get the ball rolling on ~에 착수하다", en: "[Idiom] To set an activity in motion; to start something happening.", ex: "Let's {get the ball rolling} on the Q1 governance review.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-25 14:44" },
+  { id: "fishy", t: "fishy", pos: "Adjective", ko: "수상한, 뭔가 구린 · 비린내 나는", memo: "원래 '생선 냄새가 나는' → '수상한' 뜻 · sound fishy 수상하게 들리다", en: "[Adjective] Seeming dishonest, false, or suspicious.", ex: "Something about that proposal sounds a bit {fishy}.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-25 14:44" },
+  { id: "blow-it", t: "blow it", pos: "Idiom", ko: "망치다, 기회를 날려 버리다", memo: "blow it 기회를 망치다 · blow one's chance 기회를 날리다", en: "[Idiom] To ruin a chance, opportunity, or situation through carelessness or a mistake.", ex: "We had a great lead, but we {blew it} at the very end.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-25 14:44" },
+  { id: "bite-the-bullet", t: "bite the bullet", pos: "Idiom", ko: "하기 싫은 일을 이 악물고 하다, 결단을 내리다", memo: "고통을 참고 어려운 일을 감행할 때 씀 · 전쟁 중 총알을 물고 수술을 받던 데서 유래했다는 설", en: "[Idiom] To force yourself to do something difficult or unpleasant that you have been avoiding.", ex: "We just have to {bite the bullet} and renegotiate the terms.", exSrc: "wordbook", cat: "etc", status: "learning", savedAt: "2026-12-25 14:44" },
   { id: "at-cross-purposes", t: "at cross purposes", pos: "Noun", ko: "서로 다른 얘기를 하다, 말이 엇갈리다", memo: "be at cross purposes (with ~와) 말이 엇갈리다 · 원래 talk at cross purposes로도 씀", en: "[Noun] plural of cross purpose .", en2: "[Noun] Conflicting, or contrary meanings or ideas , usually arising unintentionally .", ex: "We kept talking {at cross purposes} because we were looking at different reports.", exSrc: "wordbook", cat: "study", status: "learning", savedAt: "2026-12-22 12:41" },
   { id: "intolerable", t: "intolerable", pr: "/ɪnˈtɒləɹəbl̩/", pos: "adjective", ko: "견딜 수 없는, 참을 수 없는", memo: "intolerable pain 참을 수 없는 고통 · 동사 tolerate 참다", en: "Not tolerable; not capable of being borne or endured", en2: "Extremely offensive or insulting.", ex: "The heat in the factory became {intolerable} by midday.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-21 19:02" },
   { id: "recessions", t: "recessions", pos: "noun", ko: "경기 침체, 불경기 (recession의 복수형)", memo: "economic recession 경제 침체 · 시트 영영뜻 첫 줄은 receding(후퇴) 뜻", en: "The act or an instance of receding or withdrawing.", en2: "A period of reduced economic activity", ex: "Many small businesses closed during the last two {recessions}.", exSrc: "added", cat: "books", status: "learning", savedAt: "2026-12-21 18:59" },

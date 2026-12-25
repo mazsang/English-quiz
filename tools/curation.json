@@ -489,6 +489,66 @@
       "memo": "disseminate information 정보를 보급하다",
       "ex": "The agency will {disseminate} the new safety guidelines to all member companies.",
       "exSrc": "added"
+    },
+    "play-it-by-ear": {
+      "ko": "상황을 봐 가며 하다, 임기응변으로 대처하다",
+      "memo": "원래 '악보 없이 귀로 듣고 연주하다'에서 유래",
+      "ex": "Let's {play it by ear} and see what the client says at the meeting.",
+      "exSrc": "wordbook"
+    },
+    "get-the-ball-rolling": {
+      "ko": "일을 시작하다, 시동을 걸다",
+      "memo": "get the ball rolling on ~에 착수하다",
+      "ex": "Let's {get the ball rolling} on the Q1 governance review.",
+      "exSrc": "wordbook"
+    },
+    "bite-the-bullet": {
+      "ko": "하기 싫은 일을 이 악물고 하다, 결단을 내리다",
+      "memo": "고통을 참고 어려운 일을 감행할 때 씀 · 전쟁 중 총알을 물고 수술을 받던 데서 유래했다는 설",
+      "ex": "We just have to {bite the bullet} and renegotiate the terms.",
+      "exSrc": "wordbook"
+    },
+    "jump-the-gun": {
+      "ko": "너무 성급하게 행동하다, 김칫국 마시다",
+      "memo": "출발 신호 전에 달려 나가는 데서 유래 · jump the gun on ~을 성급히 결정하다",
+      "ex": "Let's not {jump the gun} before the board approves it.",
+      "exSrc": "wordbook"
+    },
+    "out-of-the-woods": {
+      "ko": "위기를 넘기다, 고비를 넘기다",
+      "memo": "보통 부정형 (not) out of the woods yet 아직 안심하기 이르다",
+      "ex": "We're not {out of the woods} yet, so let's keep monitoring the risk.",
+      "exSrc": "wordbook"
+    },
+    "on-the-line": {
+      "ko": "위험에 놓인, 걸려 있는",
+      "memo": "be on the line 위태롭다 · put something on the line ~을 걸다",
+      "ex": "Our reputation is {on the line} with this launch.",
+      "exSrc": "wordbook"
+    },
+    "spread-oneself-too-thin": {
+      "ko": "너무 많은 일을 벌여 감당이 안 되다, 손을 너무 넓게 벌리다",
+      "memo": "spread yourself too thin (over/across ~에) · '얇게 펴 바르다'에서 유래",
+      "ex": "I've been {spreading myself too thin} across too many projects.",
+      "exSrc": "wordbook"
+    },
+    "fishy": {
+      "ko": "수상한, 뭔가 구린 · 비린내 나는",
+      "memo": "원래 '생선 냄새가 나는' → '수상한' 뜻 · sound fishy 수상하게 들리다",
+      "ex": "Something about that proposal sounds a bit {fishy}.",
+      "exSrc": "wordbook"
+    },
+    "hang-on": {
+      "ko": "잠깐만, 잠시 기다리다 · 버티다, 계속하다",
+      "memo": "전화할 때 '잠깐만요' · hang on to ~을 꽉 잡고 놓지 않다",
+      "ex": "{Hang on} a second, let me pull up the spreadsheet.",
+      "exSrc": "wordbook"
+    },
+    "blow-it": {
+      "ko": "망치다, 기회를 날려 버리다",
+      "memo": "blow it 기회를 망치다 · blow one's chance 기회를 날리다",
+      "ex": "We had a great lead, but we {blew it} at the very end.",
+      "exSrc": "wordbook"
     }
   }
 }
