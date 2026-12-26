@@ -549,6 +549,60 @@
       "memo": "blow it 기회를 망치다 · blow one's chance 기회를 날리다",
       "ex": "We had a great lead, but we {blew it} at the very end.",
       "exSrc": "wordbook"
+    },
+    "a-hive-of-activity": {
+      "ko": "활기가 넘치는 곳, 부산하게 움직이는 곳",
+      "memo": "be a hive of activity · 벌통(hive)처럼 사람들이 바쁘게 오가는 곳",
+      "ex": "The claim team is {a hive of activity} every Monday morning.",
+      "exSrc": "wordbook"
+    },
+    "hear-a-pin-drop": {
+      "ko": "핀 떨어지는 소리까지 들릴 정도로 아주 조용하다",
+      "memo": "보통 can/could hear a pin drop · so quiet you could hear a pin drop",
+      "ex": "When the chairman comes in, you can {hear a pin drop}.",
+      "exSrc": "wordbook"
+    },
+    "pacify": {
+      "ko": "진정시키다, 달래다 · 평정하다",
+      "memo": "이미 폭력·분노가 터진 뒤 사태를 진정시킴 (placate는 화난 상대를 납득시켜 진정시킴)",
+      "ex": "The manager tried to {pacify} the angry customers by offering a full refund.",
+      "exSrc": "added"
+    },
+    "placate": {
+      "ko": "달래다, 회유하다 · (화난 상대를) 진정시키다",
+      "memo": "화난 상대를 납득시켜 진정시킴 (pacify는 폭력·분노 발생 뒤의 진정)",
+      "ex": "The airline offered vouchers to {placate} passengers whose flights had been cancelled.",
+      "exSrc": "added"
+    },
+    "to-get-one-s-wires-crossed": {
+      "ko": "말이 엇갈리다, 서로 오해하다",
+      "memo": "get one's wires crossed · 보통 (we/they) got our/their wires crossed · 전선(wires)이 엇갈린 데서 유래",
+      "ex": "We must have {got our wires crossed}—I thought we were meeting tomorrow.",
+      "exSrc": "wordbook"
+    },
+    "a-foot-in-the-door": {
+      "ko": "발판, 첫발 · (회사·업계에) 들어갈 기회",
+      "memo": "get/have a foot in the door (회사·업계에) 발을 들이다 · 첫 일자리·첫 기회를 잡는 발판",
+      "ex": "She took a temporary job just to get {a foot in the door} at the firm.",
+      "exSrc": "added"
+    },
+    "odds-and-ends": {
+      "ko": "자잘한 물건들, 잡동사니 · 이거저거",
+      "memo": "보통 복수형 · miscellaneous things = 잡다한 물건, 이거저거",
+      "ex": "The garage was filled with a random assortment of {odds and ends}.",
+      "exSrc": "wordbook"
+    },
+    "deafening": {
+      "ko": "귀가 멍멍해질 만큼 시끄러운, 매우 요란한",
+      "memo": "동사 deafen(귀를 멍멍하게 하다)에서 나온 형용사 · deafening silence 빈정거릴 만큼 무거운 침묵",
+      "ex": "The {deafening} noise of the machinery made it impossible to talk.",
+      "exSrc": "added"
+    },
+    "facilitator": {
+      "ko": "진행자, 중재자 · 촉진자",
+      "memo": "회의·토론에서 편을 들지 않고 대화와 합의를 돕는 진행자 · facilitate 촉진하다",
+      "ex": "The {facilitator} kept the discussion on track and made sure everyone had a chance to speak.",
+      "exSrc": "added"
     }
   }
 }
